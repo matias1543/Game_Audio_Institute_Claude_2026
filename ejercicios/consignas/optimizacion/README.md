@@ -1,0 +1,5 @@
+# Ejercicios — Optimización y plataformas
+
+* [Ejercicio 1: Conversión por plataforma](ej1.md)
+* [Ejercicio 2: Presupuesto y profiling](ej2.md)
+* [Ejercicio 3: Adaptación a mobile](ej3.md)

@@ -1,0 +1,90 @@
+# Optimización y plataformas
+
+## ¿Por qué optimizar el audio?
+
+* El audio compite por los mismos recursos que el resto del juego:
+  * **Memoria (RAM)**: los sonidos cargados ocupan lugar
+  * **CPU**: decodificar, mezclar, aplicar efectos y espacializar cuesta
+  * **Disco / descarga**: el tamaño del juego importa (especialmente en mobile y consolas portátiles)
+  * **I/O**: el streaming desde disco compite con texturas y niveles
+* El equipo técnico suele darle al audio un **presupuesto** (*budget*): ej. 150 MB de memoria y 5 % de CPU en consola, o 40 MB en mobile
+
+## Compresión por plataforma
+
+| Códec | Calidad | Costo de CPU | Uso típico |
+|---|---|---|---|
+| **PCM** | Perfecta | Mínimo | Sonidos muy cortos y críticos en latencia |
+| **ADPCM** | Media (≈ 4:1) | Bajo | SFX cortos y frecuentes |
+| **Vorbis** | Alta (ajustable) | Medio | Música, ambientes, diálogo |
+| **Opus** | Muy alta a bitrate bajo | Medio | Diálogo, música, mobile (soportado por Wwise y FMOD) |
+| **Códecs de hardware** (ATRAC9 en PlayStation, XMA en Xbox) | Alta | Muy bajo (decodifica el hardware) | Consolas |
+
+* Regla práctica: **cortos y frecuentes** → poco costo de CPU (PCM/ADPCM); **largos** → mucha compresión + streaming
+* **Sample rate por asset**: un sonido grave o filtrado puede bajarse a 24 o 32 kHz sin pérdida audible
+* Configurar **por plataforma**: en Wwise con *Conversion Settings* (ShareSets), en FMOD con *Platform Encoding*, en Unity con overrides de importación, en Unreal con *Compression Quality* y *Platform Settings*
+
+## Memoria y streaming
+
+* **Cargado en memoria** (*decompress on load / in memory*): latencia cero, ocupa RAM
+* **Streaming**: se lee del disco mientras suena. Ocupa poca RAM, pero tiene latencia de inicio
+  * Solución: **prefetch / zero-latency** (Wwise) — cargar el principio en memoria y streamear el resto
+* **Gestión de bancos**: cargar y descargar bancos por nivel o zona (no todo el juego al inicio)
+* Wwise: **Media pools**, *Auto-Defined SoundBanks* con carga por evento; FMOD: *Load Sample Data* bajo demanda
+
+## CPU
+
+* Factores que más consumen:
+  * Cantidad de **voces físicas** simultáneas
+  * **Efectos en tiempo real** (reverbs de convolución, pitch shifters, espacializadores HRTF)
+  * **Decodificación** de formatos comprimidos
+  * **Cálculo de oclusión / ray tracing** de audio
+* Estrategias:
+  * Limitar voces y virtualizar lo inaudible
+  * Reverbs en **buses** (una reverb para todos), no una por objeto
+  * Espacialización HRTF solo para lo importante; *panning* simple para el resto
+  * Actualizar parámetros (RTPC) solo cuando cambian, no en cada frame si no hace falta
+  * Oclusión con **frecuencia de actualización** reducida
+* **Profiling**: medir antes de optimizar. Profilers de Wwise y FMOD, Unity Profiler (Audio), Unreal Insights
+
+## Particularidades por plataforma
+
+* **PC**: gran variedad de hardware y salidas. Probar con distintas configuraciones de audio de Windows y auriculares
+* **Consolas** (PlayStation, Xbox, Nintendo Switch):
+  * Códecs de hardware, audio 3D de plataforma (Tempest 3D, Windows Sonic / Dolby Atmos)
+  * **Requisitos de certificación** de cada fabricante (ej. comportamiento del audio al suspender, al desconectar auriculares, al cambiar de usuario). Se obtienen al ser desarrollador registrado
+  * Switch / portátiles: presupuestos de memoria y CPU más ajustados
+* **Mobile (iOS / Android)**:
+  * Parlante del teléfono: casi nada de graves por debajo de ≈ 200 Hz → los sonidos importantes deben tener contenido en medios
+  * Muchos juegan **sin sonido**: el juego tiene que funcionar sin audio (redundancia visual)
+  * Respetar el **modo silencio** y la **música del usuario** (iOS: *audio session category*; Android: *audio focus*)
+  * Pausar el audio al pasar a segundo plano
+  * Latencia variable en Android
+  * Tamaño de descarga muy sensible
+* **Web (WebGL / WebGPU)**:
+  * El navegador no permite reproducir audio **hasta que el usuario interactúa** (política de autoplay)
+  * Usar formatos soportados por todos los navegadores y bancos pequeños
+* **VR / AR**: ver [Audio inmersivo](audio-inmersivo.md). Prioridad absoluta a la espacialización y a la latencia baja
+
+## Checklist de optimización
+
+* [ ] Cada asset tiene códec y sample rate adecuados a su uso
+* [ ] Música, ambientes largos y diálogo están en streaming (con prefetch si hace falta)
+* [ ] Los bancos se cargan y descargan por zona
+* [ ] Hay límites de voces por grupo y global
+* [ ] Las reverbs están en buses
+* [ ] No hay instancias de eventos sin liberar (memory leaks)
+* [ ] El Profiler muestra CPU y memoria dentro del presupuesto en el peor caso (combate grande)
+* [ ] El tamaño total del audio en el build está documentado
+
+## Videos y lecturas
+* [Wwise — Conversion Settings y Optimización](https://www.audiokinetic.com/library/)
+* [FMOD — Platform Specifics y Performance](https://www.fmod.com/docs)
+* [Unity — Audio Clip import settings](https://docs.unity3d.com/Manual/class-AudioClip.html)
+* [Unreal — Audio optimization / Sound Concurrency](https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-audio-in-unreal-engine)
+
+## Autoevaluación
+1. ¿Qué códec elegirías para un disparo de arma automática en consola? ¿Y para la música en mobile?
+2. ¿Qué es el prefetch y qué problema resuelve?
+3. Nombrá 3 estrategias para bajar el uso de CPU de audio.
+4. ¿Qué tenés que tener en cuenta en un juego mobile respecto al parlante del teléfono?
+5. ¿Por qué un juego web no puede reproducir música apenas se carga?

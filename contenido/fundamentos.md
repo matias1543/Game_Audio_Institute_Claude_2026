@@ -1,0 +1,154 @@
+# Fundamentos de audio para videojuegos
+
+> Módulo de nivelación. Si ya trabajás con audio, usalo como repaso: muchos conceptos (dB, sample rate, fase, loudness) aparecen después en el motor y el middleware con otros nombres.
+
+## Acústica básica
+
+* El **sonido** es una variación de presión que viaja por un medio (aire, agua, sólidos)
+* Propiedades de una onda:
+  * **Frecuencia** (Hz): ciclos por segundo. Percibida como **altura**. Rango audible ≈ 20 Hz a 20 kHz
+  * **Amplitud**: cuánto varía la presión. Percibida como **sonoridad**
+  * **Longitud de onda** (λ = velocidad / frecuencia). A 343 m/s, 100 Hz ≈ 3,4 m; 10 kHz ≈ 3,4 cm
+  * **Fase**: en qué punto del ciclo está la onda. Dos señales iguales en contrafase se cancelan
+  * **Timbre**: la combinación de armónicos y su envolvente
+* **Velocidad del sonido**: ≈ 343 m/s en aire a 20 °C. En un juego esto explica el **retraso entre el destello y el trueno**, y por qué una explosión lejana se oye después de verla (algunos motores lo simulan)
+* **Ley del inverso del cuadrado**: en campo libre, cada vez que se duplica la distancia el nivel cae ≈ **6 dB**. Es la base de la curva *Logarithmic* de los motores
+* **Absorción del aire**: con la distancia se pierden más los agudos que los graves → por eso usamos low pass en función de la distancia
+* **Reflexiones**:
+  * **Sonido directo**: llega primero
+  * **Reflexiones tempranas** (*early reflections*): primeros ≈ 50–80 ms, dan idea del tamaño y forma del espacio
+  * **Cola de reverberación**: reflexiones densas que decaen. **RT60** = tiempo que tarda en caer 60 dB
+* **Difracción**: el sonido "dobla" esquinas (más los graves). **Transmisión**: atraviesa paredes (perdiendo agudos)
+* **Efecto Doppler**: cambio de frecuencia por movimiento relativo entre fuente y oyente
+
+## Psicoacústica
+
+* **Curvas de igual sonoridad** (Fletcher-Munson / ISO 226): el oído es más sensible entre 2 y 5 kHz. A bajo volumen percibimos menos graves y agudos
+* **Enmascaramiento**: un sonido fuerte tapa a otros cercanos en frecuencia (y en el tiempo). Clave para la mezcla de juegos: si todo ocupa la misma banda, nada se entiende
+* **Localización**:
+  * **ITD** (diferencia interaural de tiempo): útil en graves
+  * **ILD** (diferencia interaural de nivel): útil en agudos, por la sombra de la cabeza
+  * **Pabellón auditivo (pinna)**: filtra según la elevación y adelante/atrás → base del **HRTF**
+* **Efecto precedencia (Haas)**: localizamos según el primer frente de onda, aunque lleguen ecos más fuertes después (hasta ≈ 30–40 ms)
+* **Habituación**: dejamos de prestar atención a sonidos constantes → los ambientes necesitan variación
+* **Fatiga auditiva**: sonidos agudos y repetitivos cansan. Importa en juegos de muchas horas
+
+## Audio digital
+
+* **Muestreo**: tomar el valor de la señal muchas veces por segundo
+  * **Sample rate**: 44.1 kHz (música), **48 kHz** (video y juegos), 96 kHz (diseño sonoro con mucho pitch shifting)
+  * **Teorema de Nyquist**: se puede representar hasta la mitad del sample rate. Frecuencias por encima generan **aliasing**
+* **Bit depth**: resolución de cada muestra
+  * 16 bit ≈ 96 dB de rango dinámico; **24 bit** ≈ 144 dB; 32 bit float: prácticamente sin clipping interno
+* **dBFS**: decibeles relativos a escala completa. 0 dBFS es el máximo; por encima hay **clipping**
+* **True peak** (dBTP): estimación del pico real después de la conversión D/A. Dejar margen (≈ −1 dBTP)
+* **Loudness (LUFS / LKFS)**: medida de sonoridad percibida, ponderada en frecuencia y en el tiempo
+  * **Integrated**: promedio de toda la pieza
+  * **Short-term** (3 s) y **Momentary** (400 ms)
+  * **LRA** (Loudness Range): rango dinámico percibido
+* **Formatos**: WAV/AIFF (sin compresión), FLAC (sin pérdida), Ogg Vorbis / Opus / MP3 / AAC (con pérdida), ADPCM (compresión simple, poca CPU)
+* **Dither**: ruido muy bajo que se agrega al reducir bit depth (24 → 16) para evitar distorsión de cuantización
+* **Latencia**: tiempo entre que algo ocurre y se escucha. En juegos depende del tamaño del buffer de audio del motor. Más de ≈ 50 ms empieza a notarse en acciones del jugador
+
+## Decibeles en la práctica
+
+| Cambio | Efecto |
+|---|---|
+| +6 dB | El doble de amplitud |
+| +10 dB | Se percibe "el doble de fuerte" |
+| +3 dB | El doble de potencia (sumar dos fuentes iguales no correlacionadas) |
+| −∞ dB | Silencio (volumen 0) |
+
+* Los sliders de volumen lineales (0 a 1) deben convertirse a dB: `dB = 20 · log10(valor)`
+* En los middleware, el volumen de cada objeto suele estar en dB; los RTPC/parámetros dibujan curvas sobre esos dB
+
+## Reaper para game audio
+
+* **Reaper** es el DAW más usado en game audio: liviano, barato, muy configurable y con excelente render por lotes. Wwise incluye integración con Reaper (*ReaWwise*)
+* Configuración inicial recomendada:
+  * *Preferences > Audio > Device*: 48 kHz, buffer 256 para editar / 64–128 para grabar
+  * *Project Settings*: 48 kHz, 24 bit
+  * Activar *Snap* a la grilla de tiempo cuando se compone, desactivar para editar SFX
+* Conceptos y atajos útiles:
+
+| Concepto | Para qué |
+|---|---|
+| **Items** y **Takes** | Un item puede tener varias tomas; `T` cambia de take |
+| **Regiones** (`Shift+R`) | Definen qué se exporta y con qué nombre |
+| **Region Render Matrix** | Qué pista se exporta en cada región |
+| **Wildcards** (`$region`, `$item`, `$track`, `$project`) | Nombre automático de archivos |
+| **Subprojects** | Un proyecto dentro de otro (útil para SFX complejos reutilizables) |
+| **Item FX / Take FX** | Efectos por item (no por pista) |
+| **Dynamic Split** (`D`) | Corta automáticamente por transientes o silencios |
+| **Batch File Converter** | Convertir y procesar muchos archivos a la vez |
+| **Actions** (`?`) y **SWS Extension** | Automatizar tareas repetitivas |
+| **ReaScript** (Lua/Python) | Scripts propios (ej. renombrar 500 archivos) |
+
+* **Video en la línea de tiempo**: arrastrar un `.mp4` a una pista y abrir la ventana de video (`Ctrl+Shift+V`)
+* Extensiones recomendadas: **SWS**, **ReaPack** (gestor de scripts: Lokasenna, X-Raym, MPL), **js_ReaScriptAPI**
+
+## Grabación de campo y foley
+
+* **Micrófonos**:
+  * **Shotgun** (supercardioide/hipercardioide): foley y fuentes puntuales en exteriores
+  * **Cardioide de condensador**: foley en estudio, voces
+  * **Par estéreo** (XY, ORTF, MS): ambientes
+  * **Contacto / piezo**: vibraciones de objetos (metales, superficies)
+  * **Hidrófono**: bajo el agua
+  * **Ambisonics** (primer orden o superior): ambientes 360° para VR
+* **Grabadores** de campo: 24 bit / 48 o 96 kHz, preamps silenciosos, protección de viento (*dead cat*)
+* **Buenas prácticas**:
+  * Grabar a **96 kHz** lo que después se va a bajar de pitch (conserva información en agudos)
+  * **Slate**: decir en voz qué se graba antes de cada toma
+  * Grabar **muchas tomas** y variaciones: después se convierten en variaciones del juego
+  * Grabar **room tone** (silencio del lugar) 30–60 s
+  * Cuidar el nivel: picos alrededor de −12 dBFS dejan margen
+* **Foley para juegos**:
+  * **Pasos**: cada superficie (pasto, grava, madera, metal, agua, nieve) y cada tipo de calzado; caminar, correr, aterrizar, arrastrar
+  * **Ropa / equipamiento** (*cloth / gear*): movimientos del personaje, mochila, armadura
+  * **Manipulación de objetos** (*props*): agarrar, soltar, abrir, usar
+* **Metadata**: nombrar y etiquetar los archivos (UCS — *Universal Category System* es el estándar más usado para librerías)
+
+## Síntesis para diseño sonoro
+
+* **Sustractiva**: oscilador rico en armónicos → filtro → envolvente. Base de la mayoría de sintes (UI, sci-fi, zumbidos)
+* **FM** (modulación de frecuencia): timbres metálicos, campanas, láseres, sonidos retro
+* **Aditiva**: suma de senoidales. Tonos puros, UI
+* **Granular**: fragmenta audio en granos de pocos ms y los reordena. Texturas, ambientes, transformaciones de voces, motores
+* **Wavetable**: recorre tablas de ondas. Sonidos evolutivos (Serum, Vital)
+* **Física / modelado**: simula objetos (cuerdas, tubos, impactos). Base de mucho audio procedural
+* **Ruido**: blanco, rosa, marrón; filtrado da viento, lluvia, fuego, vapor
+* Envolvente **ADSR** (Attack, Decay, Sustain, Release) y **LFO** (oscilador de baja frecuencia para modular)
+* Sintes gratuitos recomendados: **Vital**, **Surge XT**, **Dexed** (FM)
+
+## Procesamiento esencial
+
+| Proceso | Uso en game audio |
+|---|---|
+| **EQ** | Limpiar graves innecesarios (HPF), separar capas, dar carácter |
+| **Compresión** | Densidad, control de picos, pegar capas |
+| **Limitador** | Proteger picos al exportar |
+| **Saturación / distorsión** | Agresividad, presencia en parlantes chicos |
+| **Transient shaper** | Más "punch" o más suave |
+| **Pitch shift / time stretch** | Cambiar tamaño, crear variaciones |
+| **Reverb / delay** | Espacio (en general lo pone el juego, no el asset) |
+| **Gate / expander** | Limpiar ruido de grabaciones |
+| **De-noise / de-click** (iZotope RX, etc.) | Restauración |
+| **Convolución** | Reverbs reales y procesos creativos con cualquier IR |
+| **Vocoder / formant** | Voces robóticas y criaturas |
+
+## Videos y lecturas
+* [Reaper — Manual de usuario](https://www.reaper.fm/userguide.php)
+* [Kenny Gioia — tutoriales de Reaper (YouTube, "REAPER Mania")](https://www.youtube.com/@REAPERMania)
+* [Universal Category System (UCS)](https://universalcategorysystem.com/)
+* [Vital](https://vital.audio/) y [Surge XT](https://surge-synthesizer.github.io/) (sintes gratuitos)
+* Libro: *The Sound Effects Bible* — Ric Viers
+* Libro: *Designing Sound* — Andy Farnell
+
+## Autoevaluación
+1. Si duplicás la distancia a una fuente puntual en campo libre, ¿cuánto baja el nivel?
+2. ¿Por qué conviene grabar a 96 kHz algo que vas a bajar dos octavas?
+3. ¿Qué diferencia hay entre dBFS, dBTP y LUFS?
+4. Explicá qué es el enmascaramiento y dá un ejemplo en un juego de disparos.
+5. ¿Qué información usa el cerebro para saber si un sonido está adelante o atrás?
+6. ¿Qué wildcard de Reaper usarías para que cada región se exporte con su nombre?
