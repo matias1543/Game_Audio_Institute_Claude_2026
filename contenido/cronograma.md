@@ -1,7 +1,7 @@
 # Cronograma clase por clase
 
 * **48 clases de 3 horas + 2 seminarios**, dos clases por semana → **≈ 6 meses**
-* Toma como base el programa de 32 clases de Image Campus y lo amplía con nivelación, diálogo, mezcla final, optimización y audio inmersivo
+* Incluye nivelación, diseño sonoro, implementación (Unity, Unreal, Wwise, FMOD), música adaptativa, diálogo, mezcla final, optimización y audio inmersivo
 * Formato de cada clase: 1 h de teoría, 1,5 h de práctica guiada, 30 min de revisión de entregas
 * Las clases marcadas con ★ tienen entrega obligatoria
 

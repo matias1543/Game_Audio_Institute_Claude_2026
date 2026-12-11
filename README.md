@@ -3,8 +3,9 @@
 Carrera práctica para llevar el oficio del sonido y la música al mundo interactivo: diseño sonoro, implementación en motores (Unity y Unreal), middleware (Wwise y FMOD), música adaptativa, diálogo, mezcla, optimización, audio inmersivo y un proyecto final en equipo.
 
 * **Duración:** 48 clases de 3 hs + 2 seminarios (≈ 6 meses, 2 clases por semana). Ver el [cronograma clase por clase](contenido/cronograma.md)
-* **Nivel:** intermedio. La [nivelación](contenido/fundamentos.md) cubre lo necesario para quien viene de la música o el audiovisual
-* **Requisitos:** conocimientos generales de audio, sonido o música
+* **Nivel:** de inicial a intermedio. Quien no tiene base de audio empieza por la [nivelación](contenido/fundamentos.md); quien ya trabaja con sonido o música puede usarla como repaso
+* **Requisitos:** ninguno obligatorio. Sirve para quien viene de la música o el audiovisual, para quien programa o diseña juegos y quiere entender el sonido, y para quien empieza de cero
+* **Si estudian varias personas juntas:** cada una entrega en su propia carpeta (ver [cómo entregar](ENTREGAS.md)) y se escuchan y critican los trabajos entre sí
 * **Herramientas:** Reaper, Unity, Unreal Engine, Audiokinetic Wwise, FMOD Studio, Git (todas con versiones gratuitas o de bajo costo para aprender)
 * **Salida laboral:** Game Audio Designer, Sound Designer, Technical Sound Designer / Audio Implementer, Audio Programmer, compositor/a de música adaptativa, especialista en audio inmersivo, Dialogue/VO Designer
 
