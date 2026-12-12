@@ -1,4 +1,16 @@
-# Wwise y Unity
+# GA07 — Wwise y Unity
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Audio Interactivo · **Clases:** 5 · **Correlativas:** GA04, GA06
+>
+> **Objetivos de aprendizaje**
+> * Entender qué resuelve un middleware y cómo se integra con el motor
+> * Organizar sonidos en contenedores y configurar Positioning y atenuación
+> * Usar Game Syncs (Switches, RTPC, States) para que el audio responda al juego
+> * Armar buses, auxiliares, música interactiva y SoundBanks, y medir con el Profiler
+>
+> **Conocimientos previos:** GA04, GA06
+>
+> **Nota del departamento:** la mayor parte de la lógica se resuelve dentro de Wwise, sin programar. Los ejercicios que llaman a Wwise desde C# tienen guía paso a paso y la alternativa de usar los componentes de la integración en el Inspector
 
 ## ¿Qué es un middleware?
 
@@ -192,7 +204,28 @@ public class SyncMusica : MonoBehaviour
 * **ReaWwise**: extensión de Reaper que exporta y crea objetos en Wwise automáticamente desde el render
 * **WAAPI** (*Wwise Authoring API*): automatizar tareas de Wwise con scripts (Python/JavaScript), por ejemplo importar 300 archivos y crear sus contenedores
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Lógica de variación hecha en el motor cuando Wwise la resuelve mejor
+* Eventos sin Stop (loops colgados)
+* RTPC sin rango definido ni curvas revisadas
+* SoundBanks gigantes que cargan todo al inicio
+* No usar el Profiler hasta que algo falla
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA07](../ejercicios/consignas/wwise/README.md) · [Resoluciones](../ejercicios/resultados/wwise/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Jerarquía ordenada y nomenclatura consistente
+* Game Syncs que responden al juego con precisión
+* Mezcla con buses y estados
+* Uso del Profiler para verificar voces y memoria
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Audiokinetic — Wwise Fundamentals (curso gratuito y certificación)](https://www.audiokinetic.com/learn/certifications/)
 * [Wwise Unity Integration — documentación](https://www.audiokinetic.com/library/edge/?source=Unity&id=index.html)
 * [Wwise 101 (certificación)](https://www.audiokinetic.com/learn/certifications/)

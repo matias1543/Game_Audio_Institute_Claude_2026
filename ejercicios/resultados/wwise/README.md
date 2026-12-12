@@ -1,4 +1,4 @@
-# Resoluciones — Wwise y Unity
+# Resoluciones — GA07 Wwise y Unity
 
 * [Ejercicio 1: Integración](ej1/README.md)
 * [Ejercicio 2: Contenedores](ej2/README.md)

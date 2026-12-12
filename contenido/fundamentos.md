@@ -1,6 +1,16 @@
-# Fundamentos de audio para videojuegos
+# GA01 — Fundamentos de audio
 
-> Módulo de nivelación. Si ya trabajás con audio, usalo como repaso: muchos conceptos (dB, sample rate, fase, loudness) aparecen después en el motor y el middleware con otros nombres.
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Fundamentos del Sonido · **Clases:** 4 · **Correlativas:** —
+>
+> **Objetivos de aprendizaje**
+> * Entender el sonido como fenómeno físico y perceptivo (acústica y psicoacústica)
+> * Manejar audio digital, decibeles y loudness con precisión
+> * Editar y procesar en un DAW con un flujo de trabajo orientado a juegos
+> * Grabar sonidos de campo y foley, y sintetizar sonidos simples
+>
+> **Conocimientos previos:** ninguno
+>
+> **Nota del departamento:** si nunca trabajaste con audio, esta materia es la base de todo lo demás: no la saltees. Si ya trabajás con sonido o música, usala como repaso y prestá atención a cómo cada concepto (dB, sample rate, fase, loudness) reaparece después en el motor y el middleware con otros nombres
 
 ## Acústica básica
 
@@ -137,7 +147,28 @@
 | **Convolución** | Reverbs reales y procesos creativos con cualquier IR |
 | **Vocoder / formant** | Voces robóticas y criaturas |
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Confundir dBFS con dB SPL, o volumen percibido con nivel de pico
+* Grabar con niveles demasiado altos (clipping) o demasiado bajos (ruido al subir la ganancia)
+* Procesar de más: EQ y compresión en todo, sin saber qué problema se resuelve
+* Exportar con silencio al principio, que retrasa el sonido en el juego
+* Escuchar siempre en el mismo sistema (solo auriculares o solo parlantes)
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA01](../ejercicios/consignas/fundamentos/README.md) · [Resoluciones](../ejercicios/resultados/fundamentos/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Cálculos correctos de acústica, decibeles y audio digital
+* Grabaciones limpias, sin clipping ni ruido evitable
+* Edición precisa (cortes, fades, sin clics)
+* Procesamiento justificado por un problema o una intención
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Reaper — Manual de usuario](https://www.reaper.fm/userguide.php)
 * [Kenny Gioia — tutoriales de Reaper (YouTube, "REAPER Mania")](https://www.youtube.com/@REAPERMania)
 * [Universal Category System (UCS)](https://universalcategorysystem.com/)

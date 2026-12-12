@@ -1,4 +1,4 @@
-# Ejercicios — Diálogo, voces y localización
+# Ejercicios — GA10 Diálogo, voces y localización
 
 * [Ejercicio 1: Planilla de diálogo](ej1.md)
 * [Ejercicio 2: Grabación y edición](ej2.md)

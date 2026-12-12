@@ -1,4 +1,16 @@
-# Música en escenas no lineales
+# GA08 — Música en escenas no lineales
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Composición Musical (con el Profesor de Producción Musical) · **Clases:** 4 · **Correlativas:** GA03, GA07
+>
+> **Objetivos de aprendizaje**
+> * Diferenciar música lineal y adaptativa
+> * Componer en capas (remezcla vertical) y en segmentos (resecuenciación horizontal)
+> * Diseñar transiciones y stingers musicales
+> * Documentar el comportamiento de la música en un mapa musical
+>
+> **Conocimientos previos:** GA03 (lenguaje musical), GA07 (Wwise)
+>
+> **Nota del departamento:** quien no compone puede trabajar con material musical libre o en dupla con alguien que componga: lo que se evalúa es el **diseño adaptativo**. Quien compone tiene que demostrar que la pieza funciona en capas y segmentos, no solo como tema
 
 ## Música lineal vs. adaptativa
 
@@ -112,7 +124,28 @@ Combate         → mus_combate [playlist random A/B/C]
 * Pensar en **densidad**: con capas sumadas, la mezcla final puede saturar en graves; reservar el registro grave para una capa
 * Instrumentos virtuales con humanización y variaciones de *round robin* para que los loops no suenen mecánicos
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Componer un tema lineal y cortarlo después
+* Capas que no funcionan solas (una capa que solo tiene sentido con todas las demás)
+* Transiciones sin cuantizar que cortan a mitad de compás
+* Stingers en otra tonalidad o tempo
+* Música que reacciona a cada cambio mínimo y nunca respira
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA08](../ejercicios/consignas/musica/README.md) · [Resoluciones](../ejercicios/resultados/musica/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Composición que funciona en capas y segmentos
+* Transiciones musicales y cuantizadas
+* Adaptación a estados y parámetros del juego
+* Mapa musical completo
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * Libro: *A Composer's Guide to Game Music* — Winifred Phillips
 * Libro: *Writing Interactive Music for Video Games* — Michael Sweet
 * [Wwise — Interactive Music (documentación)](https://www.audiokinetic.com/library/)

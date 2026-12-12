@@ -1,4 +1,16 @@
-# Diálogo, voces y localización
+# GA10 — Diálogo, voces y localización
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Sound Design (invitado: Profesor de Guion, Departamento de Narrativa) · **Clases:** 2 · **Correlativas:** GA05, GA06
+>
+> **Objetivos de aprendizaje**
+> * Organizar el pipeline de diálogo con una planilla
+> * Grabar, dirigir y editar voces
+> * Implementar diálogo y barks
+> * Producir subtítulos accesibles y preparar la localización
+>
+> **Conocimientos previos:** GA05, GA06
+>
+> **Nota del departamento:** el sistema de barks tiene ruta con C# y ruta sin código (Visual Scripting o eventos de diálogo de Wwise o FMOD). Para la escritura de los textos, ver la carrera de **Narrativa y Guion**
 
 ## El pipeline de diálogo
 
@@ -102,7 +114,28 @@ QA de diálogo
 * Entregar a los estudios de doblaje: planilla con contexto, referencia de audio original, duración máxima, pronunciación de nombres propios
 * El sistema de audio debe poder **cambiar de idioma** sin reiniciar (o reiniciando, según el diseño) y cargar solo el idioma activo en memoria
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Archivos de voz con nombres distintos al ID de la planilla
+* Grabar sin contexto ni dirección
+* Diálogo que la música o los efectos tapan
+* Barks repetidos hasta cansar
+* Subtítulos ilegibles o sin indicar quién habla
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA10](../ejercicios/consignas/dialogo/README.md) · [Resoluciones](../ejercicios/resultados/dialogo/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Planilla completa y nomenclatura coherente con los IDs
+* Voces limpias y consistentes
+* Diálogo siempre inteligible en la mezcla
+* Subtítulos accesibles
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Wwise — Dialogue Events](https://www.audiokinetic.com/library/)
 * [FMOD — Programmer Instruments y Audio Tables](https://www.fmod.com/docs)
 * [Game Accessibility Guidelines — subtítulos](https://gameaccessibilityguidelines.com/)

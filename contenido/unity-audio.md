@@ -1,4 +1,16 @@
-# Unity y audio nativo
+# GA04 — Unity y audio nativo
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Implementación Técnica de Audio · **Clases:** 3 · **Correlativas:** GA01, GA02
+>
+> **Objetivos de aprendizaje**
+> * Configurar Audio Listener y Audio Sources 2D y 3D
+> * Ajustar atenuación, spread, Doppler, filtros y reverb
+> * Importar clips con la configuración adecuada a cada plataforma
+> * Disparar sonidos desde animaciones y usar el Audio Random Container
+>
+> **Conocimientos previos:** GA01, GA02
+>
+> **Nota del departamento:** esta materia no requiere programar: todo se configura en el editor. El código empieza en GA05
 
 ## Instalación y proyecto de prueba
 
@@ -168,7 +180,28 @@ public class PasosAnimacion : MonoBehaviour
   * CPU de DSP
 * En **Audio Profiler** (vista detallada) se ve cada Audio Source y su volumen, distancia y grupo
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Dos Audio Listeners activos en la escena
+* Música con Spatial Blend 3D, o fuentes del mundo en 2D
+* Curvas de atenuación sin revisar (sonidos que se cortan o que se escuchan en todo el mapa)
+* Usar el mismo Load Type para todos los clips
+* Probar solo dentro del editor y no en una build
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA04](../ejercicios/consignas/unity/README.md) · [Resoluciones](../ejercicios/resultados/unity/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Fuentes 2D y 3D usadas con criterio
+* Atenuación y efectos ajustados a la escena
+* Importación justificada por tipo de sonido y plataforma
+* Sonidos sincronizados con la animación
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Unity Manual — Audio](https://docs.unity3d.com/Manual/Audio.html)
 * [Unity Manual — Audio Source](https://docs.unity3d.com/Manual/class-AudioSource.html)
 * [Unity Manual — Audio Clip (importación)](https://docs.unity3d.com/Manual/class-AudioClip.html)

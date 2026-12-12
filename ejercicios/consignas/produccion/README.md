@@ -1,4 +1,4 @@
-# Ejercicios — Producción sonora para videojuegos
+# Ejercicios — GA06 Producción sonora para videojuegos
 
 * [Ejercicio 1: Ambiente en capas](ej1.md)
 * [Ejercicio 2: Arma con capas](ej2.md)

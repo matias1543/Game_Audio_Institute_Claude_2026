@@ -1,4 +1,13 @@
-# Optimización y plataformas
+# GA14 — Optimización y plataformas
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Implementación Técnica de Audio (invitado: Profesor de Optimización y Rendimiento) · **Clases:** 1 · **Correlativas:** GA13
+>
+> **Objetivos de aprendizaje**
+> * Elegir compresión, calidad y carga por tipo de sonido y plataforma
+> * Manejar memoria, streaming y CPU
+> * Medir con los profilers y armar un presupuesto de audio
+>
+> **Conocimientos previos:** GA13
 
 ## ¿Por qué optimizar el audio?
 
@@ -76,7 +85,26 @@
 * [ ] El Profiler muestra CPU y memoria dentro del presupuesto en el peor caso (combate grande)
 * [ ] El tamaño total del audio en el build está documentado
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Misma configuración para todas las plataformas
+* Streaming de sonidos cortos y frecuentes
+* Optimizar sin medir
+* Recortar calidad en lo que el jugador más escucha
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA14](../ejercicios/consignas/optimizacion/README.md) · [Resoluciones](../ejercicios/resultados/optimizacion/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Decisiones de compresión y carga justificadas
+* Presupuesto de memoria y voces medido
+* Mejoras documentadas antes y después
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Wwise — Conversion Settings y Optimización](https://www.audiokinetic.com/library/)
 * [FMOD — Platform Specifics y Performance](https://www.fmod.com/docs)
 * [Unity — Audio Clip import settings](https://docs.unity3d.com/Manual/class-AudioClip.html)

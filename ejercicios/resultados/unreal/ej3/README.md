@@ -4,7 +4,7 @@
 
 **Pasos:**
 1. Audiokinetic Launcher > Unreal > *Integrate Wwise in Project* (con el proyecto cerrado)
-2. Reutilizar el proyecto de Wwise del módulo anterior (o copiar sus Work Units)
+2. Reutilizar el proyecto de Wwise de GA07 (o copiar sus Work Units)
 3. En Unreal: *Wwise Browser* → arrastrar eventos al Content Browser (se crean `AkAudioEvent`)
 4. Pasos: Anim Notify **AkEvent** / *Post Event* con `Set Switch` (Surface) antes, usando el mismo trace del ejercicio 2
 5. Vida: `Set RTPC Value` (`PlayerHealth`) en el evento de daño

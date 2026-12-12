@@ -1,4 +1,4 @@
-# Ejercicios — Audio en Unreal: MetaSounds y C++
+# Ejercicios — GA12 Audio en Unreal: MetaSounds y C++
 
 * [Ejercicio 1: Primer MetaSound](ej1.md)
 * [Ejercicio 2: Viento procedural](ej2.md)

@@ -1,4 +1,16 @@
-# Audio en Unreal: MetaSounds y C++
+# GA12 — Audio en Unreal: MetaSounds y C++
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Implementación Técnica de Audio (invitado: Profesor de Programación de Videojuegos) · **Clases:** 3 · **Correlativas:** GA11
+>
+> **Objetivos de aprendizaje**
+> * Construir sonidos procedurales con MetaSounds
+> * Sincronizar música y juego con Quartz
+> * Controlar audio desde C++ (ruta con código) o Blueprints (ruta sin código)
+> * Configurar espacialización, oclusión y reverb en tiempo real
+>
+> **Conocimientos previos:** GA11
+>
+> **Nota del departamento:** MetaSounds es un sistema visual: no requiere programar. El ejercicio de C++ tiene una alternativa equivalente con Blueprints; las resoluciones con código siguen la metodología de pasos, fragmentos e implementación plegada
 
 ## ¿Qué es MetaSounds?
 
@@ -169,7 +181,27 @@ UGameplayStatics::PlaySoundAtLocation(this, SonidoImpacto, GetActorLocation());
 * Con **Chaos Destruction** se puede escuchar los eventos de rotura de *Geometry Collections* y disparar sonidos por tamaño y material
 * Limitar con **Concurrency** para que una destrucción masiva no sature las voces
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Grafos de MetaSounds ilegibles, sin comentarios ni entradas expuestas
+* Procedural por moda, cuando un sample resolvía mejor
+* Quartz usado para cosas que no requieren sincronía musical
+* Oclusión que suena a filtro de un solo nivel
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA12](../ejercicios/consignas/metasounds/README.md) · [Resoluciones](../ejercicios/resultados/metasounds/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* MetaSounds con entradas expuestas y grafos legibles
+* Sincronía con Quartz correcta
+* Audio desde C++ o Blueprints sin fugas ni sonidos colgados
+* Espacialización convincente
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Unreal Engine — MetaSounds](https://dev.epicgames.com/documentation/en-us/unreal-engine/metasounds-in-unreal-engine)
 * [Unreal Engine — Quartz](https://dev.epicgames.com/documentation/en-us/unreal-engine/quartz-in-unreal-engine)
 * [Steam Audio](https://valvesoftware.github.io/steam-audio/)

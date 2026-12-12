@@ -1,4 +1,4 @@
-# Resoluciones — Fundamentos de audio
+# Resoluciones — GA01 Fundamentos de audio
 
 * [Ejercicio 1: Cálculos de acústica y dB](ej1/README.md)
 * [Ejercicio 2: Reaper para game audio](ej2/README.md)

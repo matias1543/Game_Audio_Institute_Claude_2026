@@ -1,65 +1,78 @@
-# Trabajo Integrador
+# GA17 — Proyecto integrador
 
-* En esta etapa integramos todo lo visto: diseño sonoro, música adaptativa, middleware, motor y trabajo en equipo
-* Tiene dos partes: **minijuegos de práctica** y un **videojuego original** en equipo interdisciplinario
+> **Departamento:** Game Audio · **Responsable:** Comité de profesores (Game Director, Profesor de Sound Design, Profesor de Composición Musical, Profesor de Audio Interactivo, Game Producer, QA / Game User Researcher) · **Clases:** 6 · **Correlativas:** Nivel 3 completo
+>
+> **Objetivos**
+> * Integrar todo lo aprendido en el audio completo de un **videojuego original** hecho en equipo
+> * Demostrar criterio: decisiones sonoras justificadas por la experiencia del juego, los pilares y la evidencia de las pruebas
+> * Terminar un proyecto con alcance realista
+>
+> **Modalidad:** en equipo interdisciplinario (Programación, Arte, Game Design, Narrativa, QA y Audio). Puede sumarse a estudiantes de otras carreras de la academia. Si no hay equipo, se puede hacer el audio completo de un juego de código abierto o de una game jam con licencia que lo permita. El estudiante ocupa el rol de **Sound Designer / Audio Lead** y documenta su aporte
 
-## Parte 1: minijuegos de práctica
+## Proyectos de nivel previos
 
-* Antes del proyecto final, hacemos el audio completo de **dos minijuegos** cortos (pueden ser proyectos de ejemplo de Unity o Unreal, o *game jams* existentes con licencia abierta)
-* Por cada minijuego:
-  * Asset list completa
-  * Todos los SFX, ambientes, UI y música
-  * Implementación con **Wwise** (minijuego 1) y **FMOD** (minijuego 2)
-  * Video de gameplay de 1 a 2 minutos con el audio final
+| Nivel | Proyecto | Entregables |
+|---|---|---|
+| 1 | **Rediseño sonoro** de un video de gameplay (30 a 60 s) | Sesión del DAW o stems, video con el audio nuevo, identidad sonora en una página, una pieza musical corta en loop |
+| 2 | **Minijuego 1** con Wwise o FMOD en Unity | Asset list, todos los SFX, ambientes, UI y música adaptativa, al menos un diálogo, proyecto del middleware ordenado, video de 1 a 2 minutos |
+| 3 | **Minijuego 2** con el otro middleware o en Unreal | Lo mismo que el nivel 2, más plan de mezcla, medición de loudness, reporte de QA, presupuesto de memoria y un reel inicial |
 
-## Parte 2: videojuego original
+* Para los minijuegos se pueden usar proyectos de ejemplo de Unity o Unreal, o juegos de game jams con licencia abierta
 
-* Se forman equipos con perfiles de **Programación, Game Art, Game Design, Testing** y **Audio**
-* El equipo de audio es responsable de toda la identidad sonora del juego
+## El videojuego original
 
 ### Entregables de audio
 
-1. **Documento de diseño de audio (Audio Design Document)**
-   * Identidad sonora y referencias
+1. **Audio Design Document** (ver [plantilla](../plantillas/audio-design-document.md))
+   * Identidad sonora, pilares y referencias
    * Mapa musical (zonas, estados, transiciones)
-   * Estructura de mezcla (buses, snapshots/states, prioridades)
+   * Estructura de mezcla (buses, snapshots o states, prioridades)
    * Lista de eventos y parámetros que tiene que llamar programación
-2. **Asset list** en planilla con estado de cada sonido
+2. **Asset list** en planilla con estado de cada sonido (ver [plantilla](../plantillas/lista-de-assets.csv))
 3. **Proyecto de middleware** (Wwise o FMOD) ordenado y con nomenclatura consistente
 4. **Implementación** en el motor, versionada en Git (con LFS)
 5. **Build jugable** del juego
 6. **Video de portfolio** (gameplay con audio final, 2 a 3 minutos) y un **breakdown** donde explicás tus decisiones
+7. **Postmortem** (ver [plantilla](../plantillas/postmortem.md))
+8. **Defensa oral** de 15 minutos ante el comité
 
-### Etapas
+### Etapas (con revisión del comité en cada una)
 
-| Semana | Hito |
-|---|---|
-| 1 | Formación de equipos, concepto, referencias sonoras |
-| 2 | Audio Design Document y asset list |
-| 3 | Prototipo jugable con audio temporal (*placeholders*) |
-| 4 | Producción de assets e implementación |
-| 5 | Música adaptativa y mezcla |
-| 6 | Testing, corrección de errores y optimización |
-| 7 | Mezcla final, loudness, build y video |
-| 8 | Presentación y devolución |
+| Semana | Etapa | Entregable | Revisión |
+|---|---|---|---|
+| 1 | Concepto | Equipos, concepto del juego, identidad sonora, pilares y referencias | Game Director + Producer |
+| 2 | Preproducción | Audio Design Document y asset list priorizada | Audio Interactivo |
+| 3 | Prototipo | Prototipo jugable con audio temporal (placeholders) | Comité |
+| 4 | Producción | Producción de assets e implementación | Sound Design |
+| 5 | Música y mezcla | Música adaptativa y primera mezcla | Composición Musical |
+| 6 | QA | Testing, corrección de errores y optimización | QA / User Research |
+| 7 | Cierre técnico | Mezcla final, loudness, build y video | Comité |
+| 8 | Defensa | Presentación, postmortem y devolución | Comité completo |
+
+### Modo Comité de Profesores
+
+En la defensa, cada profesor presenta: evaluación, problemas detectados, riesgos, alternativas y recomendaciones. El Game Director y el Game Producer sintetizan las conclusiones considerando la visión creativa y la viabilidad. Los profesores pueden discrepar entre sí; las discrepancias se explican, no se fuerzan acuerdos.
 
 ### Checklist antes de entregar
 
+* [ ] La identidad sonora y los pilares están escritos y el juego los respeta
 * [ ] No hay sonidos que se repitan de forma evidente
 * [ ] No hay sonidos que queden sonando cuando no deberían (loops colgados)
 * [ ] Las transiciones de música son cuantizadas y sin cortes
 * [ ] Los diálogos y la información de gameplay se entienden siempre
-* [ ] El menú de opciones tiene sliders de volumen (Master, Música, SFX, Voces)
-* [ ] La mezcla está en un rango de loudness razonable (referencia: ≈ −24 LUFS en PC/consola, ≈ −18 LUFS en mobile)
+* [ ] El menú de opciones tiene sliders de volumen (Master, Música, SFX, Voces) y subtítulos
+* [ ] La mezcla está en un rango de loudness razonable (referencia: ≈ −24 LUFS en PC y consola, ≈ −18 LUFS en mobile; ver [GA13](mezcla-final.md))
 * [ ] El proyecto compila y el build funciona en otra computadora
 * [ ] El repositorio no contiene carpetas generadas (`Library/`, `Intermediate/`, `Saved/`, `GeneratedSoundBanks/` si se regeneran)
+* [ ] Están los créditos de librerías y las licencias de los sonidos usados
 
 ### Testing de audio
 
 * Jugar el juego **completo** al menos una vez solo escuchando
 * Probar casos extremos: muchos enemigos a la vez, pausar en medio de una transición, morir durante un stinger
-* Revisar el **profiler** (Wwise/FMOD/Unreal Insights): cantidad de voces, memoria, CPU
+* Revisar el **profiler** (Wwise, FMOD o Unreal Insights): cantidad de voces, memoria, CPU
 * Probar en **auriculares, parlantes de notebook y monitores**
+* Registrar los problemas con la [plantilla de reporte de bug de audio](../plantillas/reporte-bug-audio.md)
 
 ### Preparación para publicación
 
@@ -68,48 +81,11 @@
 * Créditos de librerías y licencias de sonidos usados
 * Página del juego (itch.io, Steam) con video y capturas
 
-## Postmortem
-
-* Al terminar, cada equipo escribe un **postmortem**: un análisis honesto del proyecto
-
-```
-1. Qué salió bien (3 a 5 puntos)
-2. Qué salió mal (3 a 5 puntos)
-3. Qué aprendimos
-4. Qué haríamos distinto
-5. Números: cantidad de assets, eventos, horas, tamaño del audio en el build
-```
-
-* Los criterios de evaluación están en [evaluación y rúbricas](evaluacion.md)
-
 ## Seminarios
 
-Dos seminarios extracurriculares para complementar la formación:
+1. **Audio inmersivo y VR**: binaural, ambisonics, Steam Audio y Meta XR Audio SDK; diseño para experiencias en primera persona (con invitados de la industria)
+2. **Industria y portfolio**: cómo armar un reel de Game Audio, cómo presentarse a estudios, freelance o relación de dependencia, game jams como experiencia (complementa [GA16](direccion-sonora.md))
 
-1. **Audio inmersivo y VR**: binaural, ambisonics, Steam Audio y Meta XR Audio SDK; diseño para experiencias en primera persona
-2. **Industria y portfolio**: cómo armar un reel de Game Audio, cómo presentarse a estudios, freelance vs. relación de dependencia, game jams como experiencia (Global Game Jam, Ludum Dare)
+## Evaluación
 
-## Salida laboral y portfolio
-
-### Perfiles
-
-* Game Audio Designer / Sound Designer para videojuegos
-* Audio Implementer / Technical Sound Designer
-* Audio Programmer
-* Compositor/a de música adaptativa
-* Especialista en audio espacial e inmersivo (VR/AR)
-* Dialogue / VO Designer
-
-### Portfolio
-
-* **Rediseños de sonido** (*sound replacement*): tomar un video de gameplay, quitarle el audio y hacerlo de cero. Es la pieza más pedida
-* **Proyectos implementados**: mostrar el proyecto de Wwise/FMOD y el motor, no solo el resultado
-* **Breakdowns**: video o texto explicando decisiones (capas, lógica, mezcla)
-* **Game jams**: demuestran trabajo en equipo y entregas reales
-* Certificaciones oficiales gratuitas: **Wwise 101 / 201 / 251 / 301** (Audiokinetic) y cursos oficiales de FMOD
-
-### Lecturas para seguir
-* Libro: *The Game Audio Strategy Guide* — Gina Zdanowicz & Spencer Bambrick
-* Libro: *Game Audio Implementation* — Richard Stevens & Dave Raybould
-* [GDC Vault — Audio](https://gdcvault.com/)
-* [Game Audio Network Guild (G.A.N.G.)](https://www.audiogang.org/)
+* Ver la [rúbrica del proyecto integrador](evaluacion.md#rúbrica-del-proyecto-integrador)

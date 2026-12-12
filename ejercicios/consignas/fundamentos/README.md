@@ -1,4 +1,4 @@
-# Ejercicios — Fundamentos de audio
+# Ejercicios — GA01 Fundamentos de audio
 
 * [Ejercicio 1: Cálculos de acústica y dB](ej1.md)
 * [Ejercicio 2: Reaper para game audio](ej2.md)

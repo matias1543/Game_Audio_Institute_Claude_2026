@@ -1,4 +1,4 @@
-# Ejercicios — Música en escenas no lineales
+# Ejercicios — GA08 Música en escenas no lineales
 
 * [Ejercicio 1: Análisis de música adaptativa](ej1.md)
 * [Ejercicio 2: Composición en capas](ej2.md)

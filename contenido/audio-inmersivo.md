@@ -1,4 +1,13 @@
-# Audio inmersivo, VR y AR
+# GA15 — Audio inmersivo, VR y AR
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Audio Interactivo · **Clases:** 1 · **Correlativas:** GA07
+>
+> **Objetivos de aprendizaje**
+> * Entender HRTF, binaural y ambisonics
+> * Conocer las herramientas de espacialización
+> * Diseñar audio para experiencias en primera persona en VR y AR
+>
+> **Conocimientos previos:** GA07
 
 ## ¿Por qué es distinto?
 
@@ -50,7 +59,25 @@
 * Limitar las fuentes con HRTF de alta calidad; usar *baking* de reflexiones
 * La **latencia** de movimiento de cabeza → audio debe ser mínima
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Música y ambientes que se mueven con la cabeza cuando deberían estar fijos en el mundo
+* Espacializar todo, incluso lo que debería ser 2D
+* Ignorar el costo de CPU de la espacialización
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA15](../ejercicios/consignas/inmersivo/README.md) · [Resoluciones](../ejercicios/resultados/inmersivo/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Uso correcto de binaural y ambisonics
+* Decisiones de espacialización justificadas
+* Análisis con vocabulario técnico
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Steam Audio — documentación](https://valvesoftware.github.io/steam-audio/)
 * [Meta XR Audio SDK](https://developers.meta.com/horizon/documentation/unity/meta-xr-audio-sdk-unity/)
 * [Resonance Audio](https://resonance-audio.github.io/resonance-audio/)

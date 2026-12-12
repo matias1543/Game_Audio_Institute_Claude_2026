@@ -1,4 +1,4 @@
-# Ejercicios — Programación y sistemas interactivos
+# Ejercicios — GA05 Programación y sistemas interactivos
 
 * [Ejercicio 1: Radio interactiva](ej1.md)
 * [Ejercicio 2: Zonas de ambiente](ej2.md)

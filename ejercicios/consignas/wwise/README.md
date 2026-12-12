@@ -1,4 +1,4 @@
-# Ejercicios — Wwise y Unity
+# Ejercicios — GA07 Wwise y Unity
 
 * [Ejercicio 1: Integración](ej1.md)
 * [Ejercicio 2: Contenedores](ej2.md)

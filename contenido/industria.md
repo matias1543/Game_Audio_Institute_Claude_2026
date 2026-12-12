@@ -1,4 +1,14 @@
-# Game Audio: industria y workflow
+# GA02 — Game Audio: industria y workflow
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Audio Interactivo · **Clases:** 2 · **Correlativas:** —
+>
+> **Objetivos de aprendizaje**
+> * Diferenciar el audio lineal del interactivo y sus consecuencias de diseño
+> * Conocer los roles de un equipo de audio y las etapas de desarrollo
+> * Organizar el trabajo: nomenclatura, asset list, Audio Design Document y estimación
+> * Relacionar la identidad sonora con el game feel y la experiencia buscada
+>
+> **Conocimientos previos:** ninguno
 
 ## ¿Qué es el Game Audio?
 
@@ -181,7 +191,27 @@ vo_npc_merchant_greeting_01.wav
 * Sumar siempre tiempo de **implementación, revisiones y testing** (al menos un 30–50 % extra)
 * Un **asset list** bien hecho es la base de cualquier presupuesto
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Pensar el audio de un juego como la banda sonora de una película
+* Nombres de archivo inconsistentes que hacen imposible encontrar o reemplazar sonidos
+* Asset lists sin prioridad ni estado
+* Estimaciones sin contar variaciones, iteraciones e implementación
+* Dejar el audio para el final del desarrollo
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA02](../ejercicios/consignas/industria/README.md) · [Resoluciones](../ejercicios/resultados/industria/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Análisis que separa información de juego, mundo y emoción
+* Asset list completa, priorizada y con nomenclatura consistente
+* Comprensión de roles, etapas y entregables
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [GDC Vault — charlas de audio (filtrar por "Audio")](https://gdcvault.com/)
 * [Game Audio Learning Portal (Wwise Learning)](https://www.audiokinetic.com/learn/certifications/)
 * Libro: *The Game Audio Tutorial* — Richard Stevens & Dave Raybould

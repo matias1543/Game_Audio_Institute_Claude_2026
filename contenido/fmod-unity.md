@@ -1,4 +1,16 @@
-# FMOD y Unity
+# GA09 — FMOD y Unity
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Audio Interactivo · **Clases:** 4 · **Correlativas:** GA07
+>
+> **Objetivos de aprendizaje**
+> * Comparar FMOD y Wwise y elegir según el proyecto
+> * Crear eventos con pistas, instrumentos y parámetros
+> * Implementar música adaptativa y callbacks
+> * Mezclar en el motor con buses, VCAs, snapshots y sidechain
+>
+> **Conocimientos previos:** GA07
+>
+> **Nota del departamento:** como en Wwise, la mayor parte de la lógica se resuelve dentro de FMOD Studio. Los ejercicios con C# tienen guía y alternativa con los componentes de la integración (Studio Event Emitter, Studio Parameter Trigger)
 
 ## FMOD Studio vs. Wwise
 
@@ -232,7 +244,27 @@ public class SyncFMOD : MonoBehaviour
 * FMOD Studio tiene una consola de **JavaScript** (*Window > Console*) y scripts en la carpeta `Scripts/` del proyecto
 * Permiten automatizar: crear eventos desde archivos, renombrar, asignar bancos
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Instancias de eventos que nunca se liberan
+* Parámetros sin rango ni curvas pensadas
+* Bancos sin organizar (todo en Master)
+* Callbacks de música usados para lógica que no necesita sincronía
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA09](../ejercicios/consignas/fmod/README.md) · [Resoluciones](../ejercicios/resultados/fmod/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Eventos bien construidos y parámetros con rango y curvas
+* Música adaptativa sincronizada
+* Mezcla con VCAs y snapshots
+* Gestión correcta de instancias y bancos
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [FMOD Studio — documentación](https://www.fmod.com/docs)
 * [FMOD for Unity — documentación](https://www.fmod.com/docs/2.03/unity/welcome.html)
 * Tutoriales oficiales en el canal de YouTube de FMOD

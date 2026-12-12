@@ -1,4 +1,16 @@
-# Programación y sistemas interactivos
+# GA05 — Programación y sistemas interactivos
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Implementación Técnica de Audio (invitado: Profesor de Programación de Videojuegos) · **Clases:** 4 · **Correlativas:** GA04
+>
+> **Objetivos de aprendizaje**
+> * Entender la lógica de programación aplicada al audio: variables, condiciones, eventos
+> * Construir sistemas de audio en Unity: zonas, impactos, variaciones, mixer y música en capas
+> * Elegir entre C# y Visual Scripting según el problema
+> * Versionar un proyecto de audio con Git y Git LFS
+>
+> **Conocimientos previos:** GA04
+>
+> **Nota del departamento:** no hace falta saber programar para cursarla: cada ejercicio tiene una **ruta sin código** con Visual Scripting. Siguiendo la metodología de la academia, las resoluciones dan pasos, decisiones a justificar, pseudocódigo y fragmentos; la implementación completa está plegada al final, para abrir después de intentarlo
 
 ## Lógica de programación para audio
 
@@ -198,7 +210,7 @@ public void SetIntensidad(int nivel)
 ```
 
 * `AudioSettings.dspTime` es el reloj del motor de audio: es mucho más preciso que `Time.time`
-* Esto funciona, pero es limitado. En los módulos de Wwise y FMOD vamos a ver herramientas pensadas para música
+* Esto funciona, pero es limitado. En GA07 (Wwise) y GA09 (FMOD) vamos a ver herramientas pensadas para música
 
 ## Visual Scripting
 
@@ -397,7 +409,28 @@ void OnDrawGizmosSelected()
 
 * Mostrar en pantalla valores de parámetros (vida, intensidad) con un `OnGUI` o un texto de UI de debug
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Copiar un sistema entero sin entender sus partes
+* Crear y destruir Audio Sources en cada disparo, en lugar de reutilizarlas
+* Fades que se pisan porque no se detiene la corrutina anterior
+* Valores escritos en el código en lugar de expuestos en el Inspector para el sonidista
+* Subir la carpeta `Library/` o audios sin Git LFS
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA05](../ejercicios/consignas/programacion/README.md) · [Resoluciones](../ejercicios/resultados/programacion/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Sistema que funciona, también en casos límite
+* Parámetros ajustables por el sonidista sin tocar código
+* Lógica clara (pseudocódigo o grafo legible)
+* Sin sobreingeniería: la solución más simple que resuelve el problema
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Unity Learn — Junior Programmer](https://learn.unity.com/pathway/junior-programmer)
 * [Unity Manual — Audio Mixer](https://docs.unity3d.com/Manual/AudioMixer.html)
 * [Git LFS](https://git-lfs.com/)

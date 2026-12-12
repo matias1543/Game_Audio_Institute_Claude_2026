@@ -1,6 +1,6 @@
 # Assets
 
-Imágenes, diagramas y audios de ejemplo usados en `contenido/`, organizados por módulo:
+Imágenes, diagramas y audios de ejemplo usados en `contenido/`, organizados por materia:
 
 ```
 assets/

@@ -1,4 +1,4 @@
-# Ejercicios — Mezcla final, QA y accesibilidad
+# Ejercicios — GA13 Mezcla final, QA y accesibilidad
 
 * [Ejercicio 1: Plan de mezcla](ej1.md)
 * [Ejercicio 2: Loudness del proyecto](ej2.md)

@@ -1,4 +1,16 @@
-# Unreal Engine con Wwise y FMOD
+# GA11 — Unreal Engine con Wwise y FMOD
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Implementación Técnica de Audio (invitado: Profesor especializado en Unreal Engine) · **Clases:** 3 · **Correlativas:** GA05, GA09
+>
+> **Objetivos de aprendizaje**
+> * Usar el audio nativo de Unreal con Blueprints
+> * Configurar atenuación, concurrencia y submixes
+> * Integrar Wwise y FMOD en Unreal
+> * Usar Audio Modulation, Sequencer y las herramientas de depuración
+>
+> **Conocimientos previos:** GA05, GA09
+>
+> **Nota del departamento:** todo se puede resolver con **Blueprints**. El ejercicio de pasos tiene además una versión en C++ para quien quiera ir por la ruta con código
 
 ## El audio de Unreal
 
@@ -6,7 +18,7 @@
 * Assets principales:
   * **Sound Wave**: el archivo importado
   * **Sound Cue**: grafo de nodos para variaciones, mezclas, random, modulación (sistema clásico)
-  * **MetaSound Source**: el sistema moderno de diseño sonoro procedural (lo vemos en el [siguiente módulo](metasounds-cpp.md))
+  * **MetaSound Source**: el sistema moderno de diseño sonoro procedural (lo vemos en [GA12](metasounds-cpp.md))
   * **Sound Attenuation**: configuración reutilizable de atenuación y espacialización
   * **Sound Class / Sound Submix / Sound Mix**: organización y mezcla
   * **Sound Concurrency**: cuántas instancias de un sonido pueden sonar a la vez
@@ -110,7 +122,27 @@
 * **Unreal Insights**: perfilado de CPU y memoria (canal *Audio*)
 * **Audio Insights** (UE 5.4+): herramienta dedicada para visualizar sonidos activos, submixes y voces
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Ignorar la concurrencia y saturar las voces
+* Atenuaciones distintas para cada sonido en lugar de assets compartidos
+* Mezclar audio nativo y middleware sin un criterio claro
+* No probar en una build empaquetada
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA11](../ejercicios/consignas/unreal/README.md) · [Resoluciones](../ejercicios/resultados/unreal/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Blueprints claros y reutilizables
+* Atenuación y concurrencia configuradas
+* Integración del middleware funcionando
+* Depuración documentada
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Unreal Engine — documentación de audio](https://dev.epicgames.com/documentation/en-us/unreal-engine/working-with-audio-in-unreal-engine)
 * [Wwise Unreal Integration — documentación](https://www.audiokinetic.com/library/edge/?source=UE4&id=index.html)
 * [FMOD for Unreal — documentación](https://www.fmod.com/docs/2.03/unreal/welcome.html)

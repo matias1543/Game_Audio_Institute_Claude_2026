@@ -7,4 +7,4 @@
 * Herramientas que más se repiten en las ofertas: Wwise o FMOD, Unreal/Unity, Reaper/Nuendo, Perforce, scripting (Python, C#, Lua)
 * Etapa: si piden "establecer la identidad sonora" o "prototipos" → preproducción; "implementar y mantener" → producción; "live ops", "temporadas" → post-lanzamiento
 
-El párrafo final tiene que identificar **brechas concretas** (ej. "no sé Perforce, no tengo proyectos de Wwise en mi portfolio") y relacionarlas con módulos de la carrera.
+El párrafo final tiene que identificar **brechas concretas** (ej. "no sé Perforce, no tengo proyectos de Wwise en mi portfolio") y relacionarlas con materias de la carrera.

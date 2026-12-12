@@ -1,4 +1,4 @@
-# Resoluciones — Diálogo, voces y localización
+# Resoluciones — GA10 Diálogo, voces y localización
 
 * [Ejercicio 1: Planilla de diálogo](ej1/README.md)
 * [Ejercicio 2: Grabación y edición](ej2/README.md)

@@ -1,4 +1,4 @@
-# Resoluciones — Audio en Unreal: MetaSounds y C++
+# Resoluciones — GA12 Audio en Unreal: MetaSounds y C++
 
 * [Ejercicio 1: Primer MetaSound](ej1/README.md)
 * [Ejercicio 2: Viento procedural](ej2/README.md)

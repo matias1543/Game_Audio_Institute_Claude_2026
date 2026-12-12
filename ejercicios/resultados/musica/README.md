@@ -1,4 +1,4 @@
-# Resoluciones — Música en escenas no lineales
+# Resoluciones — GA08 Música en escenas no lineales
 
 * [Ejercicio 1: Análisis de música adaptativa](ej1/README.md)
 * [Ejercicio 2: Composición en capas](ej2/README.md)

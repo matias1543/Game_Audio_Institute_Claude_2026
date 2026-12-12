@@ -1,0 +1,3 @@
+ID,Nombre de archivo,Categoría,Descripción,Variaciones,Duración aprox. (s),Loop,2D/3D,Evento,Prioridad,Estado,Responsable,Notas
+SFX_PLR_Foot_Grass,SFX_PLR_Foot_Grass_01..08,Personaje,Pasos en pasto,8,0.4,No,3D,Play_Footstep (Surface=Grass),Alta,Pendiente,,
+AMB_Forest_Day,AMB_Forest_Day_Loop,Ambiente,Bosque de día: viento y pájaros,1,60,Sí,2D,Play_Amb_Forest,Media,Pendiente,,

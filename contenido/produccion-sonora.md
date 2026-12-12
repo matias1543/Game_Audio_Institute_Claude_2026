@@ -1,4 +1,14 @@
-# Producción sonora para videojuegos
+# GA06 — Producción sonora para videojuegos
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Sound Design · **Clases:** 4 · **Correlativas:** GA01, GA02
+>
+> **Objetivos de aprendizaje**
+> * Pasar de un brief a un asset terminado
+> * Diseñar sonidos por capas para armas, vehículos, criaturas, magia e interfaz
+> * Producir ambientes y loops sin cortes, y variaciones coherentes
+> * Organizar y exportar por lotes, y respetar las licencias de las librerías
+>
+> **Conocimientos previos:** GA01, GA02
 
 ## Del brief al asset
 
@@ -135,7 +145,28 @@
 * Buscadores: **Soundly** (tiene versión gratuita), **Soundminer**, **BaseHead**, o el **Media Explorer** de Reaper (con búsqueda por metadata)
 * Guardar también tus **sesiones de diseño**: rehacer un sonido parecido es mucho más rápido desde la sesión
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Una sola capa para sonidos que necesitan peso, cuerpo y detalle
+* Variaciones tan parecidas que se repiten, o tan distintas que parecen otro objeto
+* Loops con clic en el punto de unión
+* Sonidos que solo funcionan con la imagen
+* Usar sonidos de librerías sin revisar la licencia
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA06](../ejercicios/consignas/produccion/README.md) · [Resoluciones](../ejercicios/resultados/produccion/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Comunicación: el sonido explica la acción, el tamaño y el material
+* Calidad técnica (capas integradas, sin ruido ni clipping)
+* Variaciones coherentes
+* Coherencia con la identidad sonora
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * [Reaper — manual de usuario](https://www.reaper.fm/userguide.php)
 * Libro: *The Sound Effects Bible* — Ric Viers
 * Libro: *Designing Sound* — Andy Farnell (síntesis procedural)

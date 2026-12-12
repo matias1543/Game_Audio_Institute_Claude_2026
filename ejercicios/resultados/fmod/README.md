@@ -1,4 +1,4 @@
-# Resoluciones — FMOD y Unity
+# Resoluciones — GA09 FMOD y Unity
 
 * [Ejercicio 1: Integración](ej1/README.md)
 * [Ejercicio 2: Ambiente con Scatterer](ej2/README.md)

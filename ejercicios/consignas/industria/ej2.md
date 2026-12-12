@@ -13,3 +13,9 @@ Crear una planilla (Google Sheets o `.csv`) con al menos **30 sonidos** y las co
 * `estado` (pendiente / en curso / implementado / aprobado)
 
 Subir el archivo como `ej2.csv` o pegar el link en `ej2.md`.
+
+---
+
+**Entrega:** en tu carpeta `entregas/<tu-nombre>/industria/ej2/`, con un `README.md` breve (qué hiciste, decisiones y por qué), los archivos de audio o el link al proyecto y al video (ver [cómo entregar](../../../ENTREGAS.md)).
+**Criterios de evaluación:** los de la materia y las [rúbricas](../../../contenido/evaluacion.md). Se escucha en contexto y fuera de contexto; el código se revisa en modo Code Review.
+**Resolución de referencia:** [ver](../../resultados/industria/ej2/README.md). Modo examen: intentalo antes.

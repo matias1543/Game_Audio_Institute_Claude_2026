@@ -1,4 +1,4 @@
-# Resoluciones — Producción sonora para videojuegos
+# Resoluciones — GA06 Producción sonora para videojuegos
 
 * [Ejercicio 1: Ambiente en capas](ej1/README.md)
 * [Ejercicio 2: Arma con capas](ej2/README.md)

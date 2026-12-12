@@ -1,4 +1,4 @@
-# Ejercicios — FMOD y Unity
+# Ejercicios — GA09 FMOD y Unity
 
 * [Ejercicio 1: Integración](ej1.md)
 * [Ejercicio 2: Ambiente con Scatterer](ej2.md)

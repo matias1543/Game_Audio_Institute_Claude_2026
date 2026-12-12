@@ -1,4 +1,14 @@
-# Mezcla final, QA y accesibilidad
+# GA13 — Mezcla final, QA y accesibilidad
+
+> **Departamento:** Game Audio · **Profesor responsable:** Profesor de Producción Musical · **Clases:** 2 · **Correlativas:** GA08, GA09
+>
+> **Objetivos de aprendizaje**
+> * Diseñar la estructura de buses y prioridades de un juego
+> * Usar ducking, sidechain y HDR para que lo importante se escuche siempre
+> * Medir y ajustar el loudness y el rango dinámico
+> * Hacer QA de audio y auditar la accesibilidad
+>
+> **Conocimientos previos:** GA08, GA09
 
 ## La mezcla de un juego
 
@@ -106,7 +116,28 @@ Adjuntos: video, captura del Profiler (voces activas)
   * Rango dinámico reducido como opción
 * Referencias: juegos como *The Last of Us Part II* (más de 60 opciones de accesibilidad, incluyendo audio) son un estándar de la industria
 
-## Videos y lecturas
+## Errores frecuentes
+
+* Mezclar cada sonido aislado y no el juego completo
+* Todo fuerte: sin jerarquía ni rango dinámico
+* Información de juego tapada por la música
+* Medir el loudness de un solo momento y no de una sesión
+* Opciones de audio sin sliders separados
+
+## Actividades prácticas
+
+* [Trabajos prácticos de GA13](../ejercicios/consignas/mezcla/README.md) · [Resoluciones](../ejercicios/resultados/mezcla/README.md) (modo examen: intentá primero)
+* Cada entrega se revisa con la [plantilla de crítica sonora](../plantillas/critica-sonora.md)
+
+## Criterios de evaluación
+
+* Jerarquía clara (lo importante siempre se escucha)
+* Loudness medido y dentro de una referencia justificada
+* Reportes de QA reproducibles
+* Opciones de accesibilidad auditadas
+* Escala de 1 a 10 según las [rúbricas](evaluacion.md)
+
+## Bibliografía y material complementario
 * Sony ASWG-R001 (recomendación de loudness para juegos, publicada por el Audio Standards Working Group de Sony Interactive Entertainment) — buscar "ASWG-R001"
 * [Game Accessibility Guidelines](https://gameaccessibilityguidelines.com/)
 * [Can I Play That? — reseñas de accesibilidad](https://caniplaythat.com/)

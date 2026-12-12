@@ -7,12 +7,18 @@
 * *Game Audio Implementation* — Richard Stevens & Dave Raybould
 * *The Game Audio Strategy Guide* — Gina Zdanowicz & Spencer Bambrick
 * *Principles of Game Audio and Sound Design* — Jean-Luc Sinclair
-* *The Sound of Video Games* — Tim Summers (ensayo)
+* *Game Sound* — Karen Collins (2008), estudio de la historia y la teoría del audio en juegos
+* *Leading with Sound* — Rob Bridgett (2021), sobre dirección sonora
 
 ### Música para videojuegos
 * *A Composer's Guide to Game Music* — Winifred Phillips
 * *Writing Interactive Music for Video Games* — Michael Sweet
 * *Understanding Video Game Music* — Tim Summers
+
+### Lenguaje musical
+* *Tonal Harmony* — Stefan Kostka & Dorothy Payne
+* *The Study of Orchestration* — Samuel Adler
+* [musictheory.net](https://www.musictheory.net/) — lecciones y ejercicios gratuitos
 
 ### Diseño sonoro y técnica
 * *The Sound Effects Bible* — Ric Viers

@@ -1,4 +1,4 @@
-# Resoluciones — Mezcla final, QA y accesibilidad
+# Resoluciones — GA13 Mezcla final, QA y accesibilidad
 
 * [Ejercicio 1: Plan de mezcla](ej1/README.md)
 * [Ejercicio 2: Loudness del proyecto](ej2/README.md)
