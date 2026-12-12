@@ -72,6 +72,19 @@
 * Componer **material variable** (motivos que se pueden transformar) en lugar de una sola pieza cerrada
 * Probar la música **con el juego** o con un video de gameplay, nunca solo en el DAW
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: duración y muestras
+* 4/4 a 90 BPM: 4 × 60 / 90 = **2,667 s** por compás
+* Un loop de 16 compases: **42,667 s** = 2.048.000 muestras a 48 kHz
+* Si el archivo dura 42,7 s (unos 1.600 muestras de más), cada repetición se desfasa: después de 10 vueltas, la música está 0,33 s corrida respecto de las otras capas
+
+### Ejemplo en un juego
+* En muchos juegos de rol, el tema de un personaje aparece en la pantalla de título, en la exploración y en el combate final con otra instrumentación y tempo: el jugador lo reconoce aunque no se dé cuenta (leitmotiv)
+
+### Contraejemplo
+* Un loop que termina en la tónica con un acorde largo y un ritardando: cada repetición suena como un final y un nuevo comienzo
+
 ## Errores frecuentes
 
 * Elegir tempo y métrica sin pensar en cómo se van a cuantizar las transiciones
@@ -111,3 +124,15 @@
 4. ¿Qué función cumple el acorde de dominante?
 5. ¿Qué es un leitmotiv y por qué es útil en música adaptativa?
 6. Nombrá tres maneras de variar un motivo.
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. 4 × 60 / 90 = **2,667 s**.
+2. El modo lidio tiene la **cuarta aumentada** (en fa lidio, si natural en lugar de si bemol); el resto es igual a la mayor. Suena más luminoso o "flotante".
+3. Porque no tiene semitonos: casi cualquier combinación de sus notas suena consonante, así que capas que entran y salen en cualquier momento no chocan.
+4. Genera tensión que pide resolver en la tónica: prepara el regreso. En un loop, terminar en la dominante invita a volver al principio.
+5. Un motivo musical asociado a un personaje, lugar o idea. En música adaptativa sirve porque se puede variar (combate, derrota, victoria) manteniendo la identidad.
+6. Por ejemplo: cambiar el ritmo, el modo, el tempo, el registro, la instrumentación, invertirlo o fragmentarlo.
+
+</details>

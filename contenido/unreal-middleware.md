@@ -122,6 +122,22 @@
 * **Unreal Insights**: perfilado de CPU y memoria (canal *Audio*)
 * **Audio Insights** (UE 5.4+): herramienta dedicada para visualizar sonidos activos, submixes y voces
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: qué nodo usar
+| Situación | Nodo | Por qué |
+|---|---|---|
+| Explosión en un punto | `Play Sound at Location` | Un one-shot que queda en el lugar |
+| Pasos de un personaje | `Spawn Sound Attached` | Sigue al personaje mientras suena |
+| Música | `Spawn Sound 2D` | No tiene posición |
+| Motor de un auto | `Audio Component` en el actor | Loop que se controla con parámetros |
+
+### Ejemplo en un juego
+* Una Sound Concurrency de "máximo 5, detener el más viejo" en las armas evita que un grupo de enemigos disparando a la vez sature la mezcla
+
+### Contraejemplo
+* Usar `Play Sound at Location` para los pasos: el sonido queda donde se dio el paso mientras el personaje sigue corriendo
+
 ## Errores frecuentes
 
 * Ignorar la concurrencia y saturar las voces
@@ -154,3 +170,15 @@
 4. ¿Qué es un Control Bus Mix?
 5. Nombrá dos componentes de Wwise y dos de FMOD para Unreal.
 6. ¿Qué comando de consola muestra los sonidos activos?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. El **Sound Cue** es un grafo de nodos para combinar y variar samples (random, modulator, mezcla); el **MetaSound Source** es un sistema de procesamiento de audio programable con control preciso de tiempo, síntesis y parámetros.
+2. `Spawn Sound Attached` (o un `Audio Component` en el personaje).
+3. Para limitar cuántas instancias de un grupo de sonidos suenan a la vez y decidir qué hacer al superar el límite (detener el más viejo, el más bajo o no reproducir el nuevo).
+4. Un conjunto de valores para varios Control Buses que se activa de una vez: funciona como un snapshot de mezcla (por ejemplo, la pausa).
+5. Wwise: `AkComponent` y `AkSpatialAudioVolume` (también `AkAcousticPortal`). FMOD: `FMOD Audio Component` y `FMOD Ambient Sound`.
+6. `au.Debug.Sounds 1` (también `stat SoundWaves` y `stat Sounds`).
+
+</details>

@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/programacion/ej1.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. Separar responsabilidades: ¿cuántas Audio Sources necesitás? Pista: si el clic y la música usan la misma fuente, el clic corta la música
@@ -33,11 +37,11 @@ musica.clip = estaciones[indice];
 musica.PlayDelayed(0.15f); // deja escuchar el clic antes
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 En **Visual Scripting**: un grafo con *On Keyboard Input (R)* → *Toggle* (variable booleana) → *Branch* → *Audio Source: Play* / *Stop*. La demora se resuelve con *Wait For Seconds* en un *Coroutine* o con *Play Delayed*.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -47,3 +51,24 @@ Ver [`Radio.cs`](Radio.cs).
 **Notas:** se usan **dos fuentes** (una para la música, otra para clics) para que el clic no corte la música. `PlayDelayed` deja escuchar el clic antes. El bonus usa `musica.time` para empezar en un punto al azar, como una radio real.
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Probá prender y apagar
+3. Agregá las estaciones
+4. Revisá que el clic no corte la música
+
+## Errores frecuentes
+
+* Una sola fuente para clic y música
+* Bloquear el juego para esperar el clic
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Prender y apagar | 3 |
+| Clic y música en orden | 3 |
+| Estaciones | 2 |
+| Fuentes separadas | 2 |

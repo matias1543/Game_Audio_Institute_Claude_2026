@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/fmod/ej4.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. En FMOD: tempo marker, secciones con loop regions, transition regions cuantizadas, transition timeline hacia el combate y pista de stingers
@@ -27,11 +31,11 @@ al ocurrir un momento clave: fijar Stinger = n y después volver a 0
 musica.setParameterByName("Combate", enCombate ? 1f : 0f);
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 Toda la lógica musical (secciones, transiciones, cuantización, capas y stingers) vive **en FMOD Studio**, sin código. En Unity alcanzan un **Studio Event Emitter** y **Studio Parameter Triggers** en las zonas del nivel.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -47,3 +51,25 @@ Ver [`MusicaFMOD.cs`](MusicaFMOD.cs).
 * Pista de stingers: instrumentos con condición `Stinger = 1/2/3` y **Trigger Behavior > Quantization: Beat**
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Armá el evento en FMOD y probalo con los parámetros
+3. Conectá desde el juego
+4. Probá los casos límite
+
+## Errores frecuentes
+
+* Transiciones sin cuantizar
+* Varias instancias de la música
+* Stinger que no se reinicia
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Remezcla vertical | 3 |
+| Loop regions y transiciones cuantizadas | 3 |
+| Transition timeline | 2 |
+| Stingers | 2 |

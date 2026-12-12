@@ -409,6 +409,27 @@ void OnDrawGizmosSelected()
 
 * Mostrar en pantalla valores de parámetros (vida, intensidad) con un `OnGUI` o un texto de UI de debug
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: evento, estado y valor continuo
+| Del juego | Tipo | En audio |
+|---|---|---|
+| El jugador salta | Evento | Reproducir el sonido del salto |
+| Está bajo el agua | Estado | Snapshot con low pass mientras dure |
+| Velocidad del auto | Valor continuo | Parámetro de RPM del motor cada frame |
+
+### Ejemplo de código: slider a decibeles
+```csharp
+public void CambiarVolumen(float lineal)   // 0 a 1 desde el slider
+{
+    float db = lineal > 0.0001f ? Mathf.Log10(lineal) * 20f : -80f;
+    mezclador.SetFloat("VolumenMusica", db);
+}
+```
+
+### Contraejemplo
+* Iniciar cuatro stems con `Play()` en el mismo `Update`: cada uno empieza en un momento distinto del buffer de audio y quedan desfasados unos milisegundos (que se oyen como flanger)
+
 ## Errores frecuentes
 
 * Copiar un sistema entero sin entender sus partes
@@ -442,3 +463,15 @@ void OnDrawGizmosSelected()
 4. ¿Por qué `AudioSettings.dspTime` es mejor que `Time.time` para música?
 5. ¿Para qué sirve un pool de Audio Sources?
 6. ¿Qué archivos de un proyecto de Unity nunca se suben a Git?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. **Evento**: algo que pasa en un instante (un disparo). **Estado**: una situación que dura (bajo el agua, en pausa). **Valor continuo**: un número que cambia todo el tiempo (velocidad, vida).
+2. Un collider con *Is Trigger*, y que el jugador (o el trigger) tenga un Rigidbody; además, identificarlo (por ejemplo, con `CompareTag("Player")`).
+3. Porque el mezclador trabaja en decibeles y el oído percibe el volumen de forma logarítmica: así el slider se siente parejo en todo su recorrido.
+4. Porque es el reloj del sistema de audio, con precisión de muestra; `Time.time` avanza por frames y depende del framerate, así que no sirve para sincronizar música.
+5. Para reutilizar un conjunto fijo de fuentes en lugar de crear y destruir objetos por cada sonido: menos basura de memoria y un límite natural de voces.
+6. `Library/`, `Temp/`, `Obj/`, `Logs/`, `UserSettings/` y las carpetas de builds.
+
+</details>

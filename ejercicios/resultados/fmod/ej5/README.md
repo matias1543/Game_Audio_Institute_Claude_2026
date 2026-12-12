@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/fmod/ej5.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. En FMOD: grupos, retorno con reverb, VCAs, snapshot `Underwater` y sidechain de la voz sobre la música
@@ -27,11 +31,11 @@ al salir: detener snapshot con fade; liberar
 FMODUnity.RuntimeManager.GetVCA("vca:/Music").setVolume(valor);
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 Los buses, VCAs, el snapshot y el sidechain se configuran **sin código en FMOD Studio**. El snapshot del agua se puede activar con un **Studio Event Emitter** que reproduzca el snapshot desde un trigger; los sliders se conectan con un grafo de **Visual Scripting**.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -46,3 +50,25 @@ Ver [`MezclaFMOD.cs`](MezclaFMOD.cs).
 * Trigger de agua en Unity: llamar a `EntrarAgua()` / `SalirAgua()` desde `OnTriggerEnter/Exit`
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Armá el mixer y probalo en FMOD
+3. Conectá VCAs y snapshot desde Unity
+4. Probá el ducking con una voz
+
+## Errores frecuentes
+
+* Sliders lineales sobre volúmenes en dB
+* Snapshot que no se detiene
+* Ducking demasiado fuerte
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Buses y retorno | 2 |
+| 4 VCAs con sliders | 3 |
+| Snapshot Underwater | 3 |
+| Ducking | 2 |

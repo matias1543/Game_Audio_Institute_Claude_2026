@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/unity/ej5.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. Encontrar los cuadros donde cada pie toca el piso
@@ -32,11 +36,11 @@ public void Paso(AnimationEvent e)
 }
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 Los Animation Events se agregan **sin código** en el editor. Para la función que reproduce: un **Audio Random Container** (GA04) con 6 clips, pitch aleatorio y sin repetición, disparado desde el evento con un grafo mínimo de **Visual Scripting** (*Custom Event* → *Play*).
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -49,3 +53,25 @@ Ver [`PasosAnimacion.cs`](PasosAnimacion.cs).
 * Los Starter Assets ya traen un sistema de pasos (`OnFootstep`): se puede reemplazar por este
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Marcá los apoyos del pie cuadro a cuadro
+3. Agregá los eventos y la función de pasos
+4. Probá caminar y correr
+
+## Errores frecuentes
+
+* Pasos dobles con el blend
+* Repetir el mismo clip
+* Eventos desfasados del apoyo
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Eventos en cada apoyo | 3 |
+| 6 variaciones sin repetición | 3 |
+| Pitch ±5 % | 2 |
+| Sin pasos dobles | 2 |

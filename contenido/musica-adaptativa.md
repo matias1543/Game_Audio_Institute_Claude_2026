@@ -124,6 +124,23 @@ Combate         → mus_combate [playlist random A/B/C]
 * Pensar en **densidad**: con capas sumadas, la mezcla final puede saturar en graves; reservar el registro grave para una capa
 * Instrumentos virtuales con humanización y variaciones de *round robin* para que los loops no suenen mecánicos
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: tabla de capas por intensidad
+| Intensidad | Pads | Bajo | Percusión | Melodía |
+|---|---|---|---|---|
+| 0 (calma) | ✓ | | | |
+| 1 (explorando) | ✓ | ✓ | | ✓ |
+| 2 (peligro cerca) | ✓ | ✓ | ✓ | |
+| 3 (combate) | ✓ | ✓ | ✓ | ✓ (variación) |
+La melodía sale en intensidad 2: deja lugar a los avisos sonoros del peligro.
+
+### Ejemplo en un juego
+* En los juegos de plataformas, la música de un nivel bajo el agua suele ser la misma pieza con otra instrumentación y filtrada: al entrar y salir del agua se pasa de una versión a otra sin perder el compás
+
+### Contraejemplo
+* Un stinger en otra tonalidad que suena encima de la música en cualquier momento: en la mitad de los compases choca
+
 ## Errores frecuentes
 
 * Componer un tema lineal y cortarlo después
@@ -157,3 +174,14 @@ Combate         → mus_combate [playlist random A/B/C]
 3. ¿Qué restricciones de composición impone la remezcla vertical?
 4. ¿Qué metadata tiene que acompañar a los stems de música?
 5. ¿Qué es la música transdiegética? Dá un ejemplo.
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. **Vertical**: varias capas que suenan a la vez y se suben o bajan según el juego. **Horizontal**: se cambia de sección o de pieza en momentos definidos (por compás, por marcadores).
+2. Una frase musical corta que se superpone a la música por un evento (descubrimiento, peligro). Se cuantiza para que entre en el pulso o el compás y suene como parte de la música.
+3. Todas las capas comparten tempo, compás, tonalidad y duración, y tienen que funcionar solas y en cualquier combinación sin chocar armónicamente ni saturar el registro.
+4. Tempo, compás, tonalidad, duración exacta, punto de entrada (pre-entry) y de salida (exit cue), si incluye cola, y qué capa o sección es.
+5. Música que pasa de estar dentro del mundo a estar fuera (o al revés). Ejemplo: una canción que toca un personaje en escena y que después continúa como música de fondo cuando el jugador se aleja.
+
+</details>

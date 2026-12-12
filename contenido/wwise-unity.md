@@ -204,6 +204,25 @@ public class SyncMusica : MonoBehaviour
 * **ReaWwise**: extensión de Reaper que exporta y crea objetos en Wwise automáticamente desde el render
 * **WAAPI** (*Wwise Authoring API*): automatizar tareas de Wwise con scripts (Python/JavaScript), por ejemplo importar 300 archivos y crear sus contenedores
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: elegir contenedor
+| Sonido | Contenedor | Por qué |
+|---|---|---|
+| Pasos por superficie | Switch Container con Random Containers | La superficie elige el grupo; dentro, variación |
+| Motor de auto | Blend Container con RTPC de RPM | Crossfade continuo entre capas |
+| Recarga | Sequence Container | Partes en orden |
+| Golpes | Random Container | Variación sin repetir |
+
+### Ejemplo de código
+```csharp
+AkSoundEngine.SetSwitch("Surface", "Wood", gameObject);   // primero el switch
+AkSoundEngine.PostEvent("Play_Footstep", gameObject);       // después el evento
+```
+
+### Contraejemplo
+* Usar un State para la superficie de los pasos: el State es global y todos los personajes pasarían a sonar en madera
+
 ## Errores frecuentes
 
 * Lógica de variación hecha en el motor cuando Wwise la resuelve mejor
@@ -237,3 +256,15 @@ public class SyncMusica : MonoBehaviour
 4. ¿Qué pasa si cambiás algo en Wwise y no generás los SoundBanks?
 5. ¿Qué componente de Unity define una habitación en Wwise Spatial Audio?
 6. ¿Desde qué hilo llegan los callbacks y qué precauciones hay que tener?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Pasos según superficie: **Switch Container**. Motor de un auto: **Blend Container** con un RTPC.
+2. Un **Switch** es por objeto de juego (cada personaje pisa su superficie); un **State** es global y suele cambiar la mezcla de todo el juego (exploración, combate, pausa).
+3. Un parámetro continuo que envía el juego y que controla propiedades en Wwise mediante curvas. Ejemplos: vida del jugador (filtro), RPM del motor (pitch y capas), fuerza del viento.
+4. El juego sigue usando los bancos viejos: los cambios no se escuchan o aparecen errores de eventos que no existen.
+5. **AkRoom** (con **AkRoomPortal** para las aberturas).
+6. En la integración de Unity, el gestor de callbacks de Wwise los entrega en el hilo principal durante su actualización, así que se puede usar la API de Unity, pero llegan con un pequeño desfasaje respecto del audio. Precauciones: no hacer trabajo pesado en el callback, verificar que el objeto todavía exista y filtrar por tipo de callback.
+
+</details>

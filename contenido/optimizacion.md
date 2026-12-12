@@ -85,6 +85,19 @@
 * [ ] El Profiler muestra CPU y memoria dentro del presupuesto en el peor caso (combate grande)
 * [ ] El tamaño total del audio en el build está documentado
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: memoria de un banco
+* 40 disparos de 0,4 s, mono, 48 kHz, 16 bit = 40 × 0,4 × 48.000 × 2 bytes ≈ **1,5 MB** en PCM
+* En ADPCM (≈ 3,5 veces menos): ≈ **0,44 MB**, con muy poco costo de CPU al decodificar
+* Una música de 3 minutos estéreo en PCM ocupa ≈ 34,6 MB: por eso va en streaming y comprimida
+
+### Ejemplo en un juego
+* En los juegos web, la música empieza en la pantalla de título después del primer clic: los navegadores no permiten reproducir audio antes de una interacción
+
+### Contraejemplo
+* Comprimir en Vorbis un disparo de arma automática que suena 15 veces por segundo: el costo de decodificar se multiplica y el ahorro de memoria es mínimo
+
 ## Errores frecuentes
 
 * Misma configuración para todas las plataformas
@@ -116,3 +129,14 @@
 3. Nombrá 3 estrategias para bajar el uso de CPU de audio.
 4. ¿Qué tenés que tener en cuenta en un juego mobile respecto al parlante del teléfono?
 5. ¿Por qué un juego web no puede reproducir música apenas se carga?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Disparo automático en consola: **ADPCM** (o PCM) en memoria, porque se decodifica casi sin CPU y suena muchas veces. Música en mobile: **Vorbis u Opus** en streaming, con un bitrate moderado.
+2. Cargar en memoria el comienzo de un archivo en streaming y leer el resto del disco. Resuelve la latencia inicial: el sonido empieza al instante aunque el resto venga del disco.
+3. Limitar y virtualizar voces, usar reverbs en buses auxiliares en lugar de efectos por objeto, y elegir códecs livianos para sonidos frecuentes (también: bajar la cantidad de efectos en tiempo real).
+4. Que casi no reproduce graves: los sonidos que dependen del grave pierden información, así que hay que asegurar contenido en medios; además, respetar el modo silencio y pausar al pasar a segundo plano.
+5. Porque los navegadores bloquean la reproducción de audio hasta que el usuario interactúa con la página (un clic o una tecla).
+
+</details>

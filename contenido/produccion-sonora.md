@@ -145,6 +145,22 @@
 * Buscadores: **Soundly** (tiene versión gratuita), **Soundminer**, **BaseHead**, o el **Media Explorer** de Reaper (con búsqueda por metadata)
 * Guardar también tus **sesiones de diseño**: rehacer un sonido parecido es mucho más rápido desde la sesión
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: capas de un golpe de espada contra escudo
+| Capa | Material | Función | Rango principal |
+|---|---|---|---|
+| Transiente | Llave inglesa contra una placa | El instante del golpe | 2–6 kHz |
+| Cuerpo | Sartén golpeada, pitch −4 st | El peso | 150–800 Hz |
+| Cola | Resonancia metálica filtrada | El material | 1–4 kHz, se desvanece |
+| Sweetener | Golpe de bombo muy corto | Impacto físico | 50–100 Hz |
+
+### Ejemplo de cálculo de variaciones
+* El jugador da ≈ 2 pasos por segundo: en 5 minutos de exploración, 600 pasos. Con 3 variaciones, cada una suena 200 veces; con 8 y pitch ±3 %, la repetición deja de notarse
+
+### Contraejemplo
+* Entregar los SFX 3D con reverb incluida: en una cueva del juego suena la reverb de la cueva **más** la de la grabación
+
 ## Errores frecuentes
 
 * Una sola capa para sonidos que necesitan peso, cuerpo y detalle
@@ -179,3 +195,15 @@
 4. ¿Cómo se graba un motor para usarlo en un juego?
 5. ¿Qué significa una licencia CC-BY-NC en Freesound?
 6. Describí el proceso de exportación por lotes en Reaper.
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Transiente (ataque), cuerpo (peso), cola (resonancia o espacio) y sweetener (un detalle que da carácter).
+2. Porque el motor agrega la espacialización y la reverb del lugar donde suenan; si vienen con reverb, se duplica y no se adapta al espacio.
+3. Entre 8 y 12 por superficie, porque los pasos suenan cientos de veces y la repetición se nota enseguida; se combinan con variación de pitch y volumen.
+4. Con varios micrófonos (escape, motor, interior) y a RPM estables por tramos (ralentí, medias, altas), además de aceleraciones y desaceleraciones; así se arman loops por rango de RPM para hacer crossfades.
+5. Atribución obligatoria (hay que nombrar al autor) y **no comercial**: no se puede usar en un juego que se venda o se monetice.
+6. Una región por sonido con su nombre, *File > Render* con la fuente en *Region render matrix* (o *All project regions*), nombre de archivo `$region`, formato WAV 48 kHz y la cola necesaria.
+
+</details>

@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/programacion/ej4.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. Crear el Audio Mixer con los grupos y rutear cada fuente a su grupo
@@ -32,11 +36,11 @@ al presionar Esc:
 mixer.SetFloat("VolMusic", Mathf.Log10(Mathf.Max(valor, 0.0001f)) * 20f);
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 El mixer, los grupos, los parámetros expuestos y los snapshots se configuran **sin código** en el editor. Para conectar los sliders: en **Visual Scripting**, *On Value Changed* del slider → *Log* → *Multiply 20* → *Audio Mixer: Set Float*; y *On Keyboard Input (Esc)* → *Audio Mixer Snapshot: Transition To*.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -51,3 +55,25 @@ Ver [`OpcionesAudio.cs`](OpcionesAudio.cs).
 **Notas:** el mínimo del slider es 0,0001 (= −80 dB) para evitar `log10(0)`. `PlayerPrefs` recuerda los valores.
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Armá el mixer y los parámetros expuestos
+3. Conectá los sliders con conversión a dB
+4. Agregá los snapshots
+
+## Errores frecuentes
+
+* Slider lineal directo a dB
+* Fuentes sin grupo
+* Transición instantánea
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Grupos y ruteo | 2 |
+| Parámetros expuestos | 2 |
+| Sliders en dB | 3 |
+| Snapshots con transición | 3 |

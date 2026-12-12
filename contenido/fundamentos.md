@@ -147,6 +147,28 @@
 | **Convolución** | Reverbs reales y procesos creativos con cualquier IR |
 | **Vocoder / formant** | Voces robóticas y criaturas |
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: distancia y nivel
+* Una explosión mide 110 dB a 1 m. ¿Cuánto llega a 32 m? 1 → 2 → 4 → 8 → 16 → 32 son **5 duplicaciones** → 110 − 5 × 6 = **80 dB**
+* El mismo cálculo explica por qué en el juego la curva de atenuación no puede ser lineal: los primeros metros bajan mucho más que los últimos
+
+### Ejemplo resuelto: slider a decibeles
+| Valor del slider | dB |
+|---|---|
+| 1 | 0 |
+| 0,5 | −6 |
+| 0,25 | −12 |
+| 0,1 | −20 |
+| 0,01 | −40 |
+Un slider lineal conectado directo a un volumen en dB hace que casi todo el recorrido suene igual y el final caiga de golpe.
+
+### Ejemplo en un juego
+* En los juegos de disparos competitivos, los pasos enemigos suelen tener mucho contenido en medios y agudos: son las frecuencias que mejor sobreviven al enmascaramiento de las explosiones (fuertes en graves)
+
+### Contraejemplo
+* Normalizar todos los SFX a 0 dBFS de pico: un clic de interfaz y una explosión terminan sonando con la misma fuerza percibida o al revés
+
 ## Errores frecuentes
 
 * Confundir dBFS con dB SPL, o volumen percibido con nivel de pico
@@ -183,3 +205,15 @@
 4. Explicá qué es el enmascaramiento y dá un ejemplo en un juego de disparos.
 5. ¿Qué información usa el cerebro para saber si un sonido está adelante o atrás?
 6. ¿Qué wildcard de Reaper usarías para que cada región se exporte con su nombre?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Baja **6 dB**.
+2. Porque al bajar dos octavas la frecuencia se divide por 4: lo que estaba entre 20 y 48 kHz (que solo se capta a 96 kHz) baja al rango audible y aporta detalle. Grabado a 48 kHz, ese contenido no existe y el resultado suena opaco.
+3. **dBFS**: nivel de muestra respecto del máximo digital (0 dBFS). **dBTP**: pico real entre muestras, después de reconstruir la señal (puede superar el pico de las muestras). **LUFS**: sonoridad percibida, ponderada por frecuencia y en el tiempo.
+4. Un sonido tapa a otro de frecuencias parecidas y más débil. Ejemplo: en un tiroteo, las explosiones (graves y medios) tapan los pasos de un enemigo si los pasos no tienen contenido agudo propio.
+5. Diferencias de tiempo y de nivel entre los oídos (izquierda-derecha) y, sobre todo, los cambios en el espectro que producen el pabellón de la oreja, la cabeza y el torso (la HRTF); también, mover la cabeza.
+6. `$region`.
+
+</details>

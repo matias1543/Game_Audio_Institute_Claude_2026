@@ -59,6 +59,22 @@
 * Limitar las fuentes con HRTF de alta calidad; usar *baking* de reflexiones
 * La **latencia** de movimiento de cabeza → audio debe ser mínima
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: cuatro fuentes en VR
+| Fuente | Tipo | Por qué |
+|---|---|---|
+| Radio en la mesa | World-locked | Está en el mundo: si giro la cabeza, se queda en su lugar |
+| Respiración del personaje | Head-locked | Es mía: me sigue |
+| Aviso de "batería baja" | Head-locked, suave | Información del sistema |
+| Pájaro que vuela | World-locked, en movimiento | Atrae la mirada hacia arriba |
+
+### Ejemplo en un juego
+* En los juegos de VR de terror, un sonido detrás del jugador (un paso, una respiración) es la herramienta principal para hacerlo girar
+
+### Contraejemplo
+* Música estéreo pegada a la cabeza con elementos muy localizados (una campana a la izquierda): al girar, la campana sigue a la izquierda y el jugador la busca en el mundo
+
 ## Errores frecuentes
 
 * Música y ambientes que se mueven con la cabeza cuando deberían estar fijos en el mundo
@@ -89,3 +105,14 @@
 3. ¿Cuántos canales tiene el ambisonics de primer orden?
 4. ¿Qué cambia en el diseño de UI sonora en VR?
 5. ¿Qué técnica usarías para tener reflexiones realistas sin gastar mucha CPU?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. La función que describe cómo la cabeza, las orejas y el torso modifican el sonido según la dirección de la que llega. Una genérica puede fallar porque cada persona tiene orejas distintas: algunos oyentes confunden adelante con atrás o perciben mal la altura.
+2. **World-locked**: fijo en el mundo, aunque gires la cabeza (una radio en la mesa). **Head-locked**: sigue a la cabeza (la respiración propia, una notificación del sistema).
+3. **4** canales (W, X, Y, Z).
+4. Los sonidos de interfaz se ubican en el espacio donde está la interfaz (un panel en la mano suena desde la mano), se evita que todo suene "dentro de la cabeza" y se cuida la fatiga: sonidos más suaves y cortos.
+5. Reflexiones precalculadas (*baking*) o una reverb por habitación con zonas y portales, en lugar de trazar rayos en tiempo real para cada fuente.
+
+</details>

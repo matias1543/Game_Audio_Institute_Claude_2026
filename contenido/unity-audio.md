@@ -180,6 +180,21 @@ public class PasosAnimacion : MonoBehaviour
   * CPU de DSP
 * En **Audio Profiler** (vista detallada) se ve cada Audio Source y su volumen, distancia y grupo
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: configurar tres fuentes
+| Fuente | Spatial Blend | Rolloff | Min / Max | Load Type |
+|---|---|---|---|---|
+| Música | 0 (2D) | — | — | Streaming |
+| Fogata | 1 (3D) | Logarithmic | 2 / 20 | Compressed In Memory |
+| Disparo | 1 (3D) | Logarithmic | 3 / 50 | Decompress On Load |
+
+### Ejemplo en un juego
+* Un personaje que camina sobre pasto y entra a un puente de madera: el Animation Event del paso pregunta qué superficie hay debajo y elige el sonido, así el cambio coincide exactamente con el pie
+
+### Contraejemplo
+* La cámara del controlador y la Main Camera por defecto, cada una con su Audio Listener: Unity avisa en la consola y el audio se calcula desde un solo listener (que puede no ser el que esperás)
+
 ## Errores frecuentes
 
 * Dos Audio Listeners activos en la escena
@@ -213,3 +228,15 @@ public class PasosAnimacion : MonoBehaviour
 4. ¿Qué Load Type elegirías para un tema musical de 3 minutos?
 5. ¿Para qué sirve un Animation Event?
 6. ¿Qué ventaja tiene el Audio Random Container frente a un script propio?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Unity muestra un aviso en la consola y solo usa uno; el audio puede escucharse desde la posición equivocada.
+2. Música: **0** (2D). Fogata: **1** (3D).
+3. **Logarithmic** baja rápido al principio y lento después, como el sonido real; **Linear** baja de forma pareja hasta 0 en la distancia máxima: menos realista, pero predecible y útil para controlar exactamente dónde deja de escucharse.
+4. **Streaming**.
+5. Para llamar a una función en un cuadro exacto de una animación: por ejemplo, el sonido del paso cuando el pie toca el piso.
+6. Se configura en el editor sin código (aleatorio, sin repetición, variaciones de pitch y volumen, disparo automático) y lo puede ajustar alguien que no programa.
+
+</details>

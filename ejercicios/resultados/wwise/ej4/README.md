@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/wwise/ej4.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. Crear el RTPC `PlayerHealth` (0–100) y dibujar sus curvas en el bus SFX y en el loop del latido
@@ -31,11 +35,11 @@ vidaRtpc.SetGlobalValue(vida);        // AK.Wwise.RTPC
 estadoPausa.SetValue();                // AK.Wwise.State
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 Las curvas del RTPC, el latido y los estados se configuran **sin código en Wwise**. En Unity, el envío del valor se puede hacer con un grafo de **Visual Scripting**; para probar sin juego, el **Soundcaster** de Wwise permite mover el RTPC y cambiar estados a mano.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -50,3 +54,25 @@ Ver [`VidaYEstadosWwise.cs`](VidaYEstadosWwise.cs).
 * *State transition time* de 0,3 s para que el cambio no sea brusco
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Dibujá las curvas del RTPC
+3. Configurá el State Group
+4. Probá con teclas
+
+## Errores frecuentes
+
+* Enviar el RTPC cada frame
+* Curvas que saltan
+* State que no se restaura al salir de la pausa
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| RTPC con low pass y latido | 4 |
+| State Group | 3 |
+| Pausa con −12 dB y filtro | 2 |
+| Video | 1 |

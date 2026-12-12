@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/unreal/ej2.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. Definir los Surface Types y crear los Physical Materials
@@ -29,11 +33,11 @@ al recibir el notify (con el nombre del hueso del pie):
 EPhysicalSurface Superficie = UPhysicalMaterial::DetermineSurfaceType(Hit.PhysMaterial.Get());
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 La **versión con Blueprints** está descripta en la resolución completa: un Blueprint de `AnimNotify` con *Received_Notify* → *Line Trace By Channel* → *Get Surface Type* → *Switch on EPhysicalSurface* → *Play Sound at Location*. Es la ruta recomendada si no programás.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -49,3 +53,25 @@ Versión C++: [`AnimNotify_Paso.h`](AnimNotify_Paso.h) y [`AnimNotify_Paso.cpp`]
 **Versión Blueprint:** crear un Blueprint de `AnimNotify`, sobreescribir `Received_Notify`: `Get Socket Location` → `Line Trace By Channel` (Trace Complex desactivado) → `Break Hit Result` → `Get Surface Type` → `Switch on EPhysicalSurface` → `Play Sound at Location`.
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Asigná los Physical Materials a los pisos
+3. Creá el notify con el trace
+4. Probá las 3 superficies
+
+## Errores frecuentes
+
+* Trace que empieza dentro del piso
+* Superficie sin asignar (suena siempre la por defecto)
+* Notify en un solo pie
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| 3 Physical Materials | 2 |
+| Notify con trace | 3 |
+| Sonido por superficie | 3 |
+| Video | 2 |

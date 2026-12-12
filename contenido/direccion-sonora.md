@@ -62,6 +62,18 @@
 * Recomendaciones: respetar el plazo y el formato, mostrar criterio y explicar las decisiones
 * En la entrevista: análisis del audio de los juegos del estudio, explicación de las piezas propias y de cómo se colaboró con otras disciplinas
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: pilar útil vs. inútil
+* **Útil**: "El silencio anuncia el peligro" → decide: antes de una emboscada se apaga el ambiente; nada de música de tensión
+* **Inútil**: "El audio tiene que ser de alta calidad" → todos lo aprobarían y no decide nada
+
+### Ejemplo en un equipo
+* Ante el pedido "agreguemos música épica en el jefe", la directora sonora responde con un pilar ("la música nunca tapa la información de juego") y una alternativa (una versión intensificada del motivo con espacio para los avisos)
+
+### Contraejemplo
+* Un contrato que dice "todo el audio del juego" sin cantidad de assets, rondas de corrección ni fechas
+
 ## Errores frecuentes
 
 * Identidad sonora definida solo con adjetivos ("épico", "inmersivo"), sin referencias ni ejemplos
@@ -97,3 +109,14 @@
 3. ¿Qué información necesita Game Design del audio?
 4. ¿Qué es un rediseño de sonido y por qué es la pieza más pedida?
 5. Nombrá cuatro puntos para revisar en un contrato de audio.
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. La **identidad** describe cómo suena el juego en general (materiales, emociones, referencias). Los **pilares** son pocas reglas concretas que permiten decidir si algo cumple esa identidad.
+2. Útil: "lo mecánico suena viejo y gastado" (decide qué sonido elegir). Inútil: "el sonido tiene que ser inmersivo" (no decide nada).
+3. Qué le comunica cada sonido al jugador, con cuánta anticipación (avisos), si se escucha en la mezcla real, y qué estados del juego tienen que sonar distinto.
+4. Reemplazar todo el sonido de un video de gameplay con trabajo propio. Es lo más pedido porque muestra diseño, edición, sincronización y mezcla en un solo material comparable.
+5. Alcance (cantidad de assets), plazos y rondas de corrección, propiedad intelectual y licencia de uso, forma y fechas de pago, créditos.
+
+</details>

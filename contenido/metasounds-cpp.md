@@ -181,6 +181,20 @@ UGameplayStatics::PlaySoundAtLocation(this, SonidoImpacto, GetActorLocation());
 * Con **Chaos Destruction** se puede escuchar los eventos de rotura de *Geometry Collections* y disparar sonidos por tamaño y material
 * Limitar con **Concurrency** para que una destrucción masiva no sature las voces
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: período del secuenciador
+* 120 BPM → una negra dura 60 / 120 = **0,5 s**
+* Semicorcheas (4 por negra): 0,5 / 4 = **0,125 s** → período del Trigger Repeat
+* 16 pasos = 16 × 0,125 = **2 s** = un compás de 4/4
+
+### Ejemplo de oclusión y obstrucción
+* Radio en otra habitación con la puerta cerrada: **oclusión** (filtrar camino directo y reverb)
+* Radio en la misma habitación detrás de una columna: **obstrucción** (filtrar solo el camino directo; la reverb de la habitación sigue igual)
+
+### Contraejemplo
+* Un MetaSound one-shot sin On Finished conectado: cada disparo deja una voz activa que nunca termina
+
 ## Errores frecuentes
 
 * Grafos de MetaSounds ilegibles, sin comentarios ni entradas expuestas
@@ -214,3 +228,15 @@ UGameplayStatics::PlaySoundAtLocation(this, SonidoImpacto, GetActorLocation());
 4. ¿Qué es Quartz y para qué sirve?
 5. ¿Qué diferencia hay entre oclusión y obstrucción?
 6. ¿Qué módulos hay que agregar al Build.cs para usar audio y MetaSounds desde C++?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. El **Source** es lo que se reproduce (tiene salidas de audio); el **Patch** es un subgrafo reutilizable dentro de otros grafos, como una función; el **Preset** es una copia de un Source que solo cambia los valores de entrada.
+2. Porque avisa al motor que el sonido terminó; sin conectarlo, la voz queda activa (consumiendo recursos) y los one-shots se acumulan.
+3. Ruido blanco → filtro pasa banda o pasa bajos cuya frecuencia varía con un LFO lento → volumen y frecuencia controlados por un input de intensidad (más intensidad = más volumen, filtro más abierto y LFO más rápido).
+4. El sistema de Unreal para programar eventos con precisión de audio cuantizados a una grilla musical (pulso, compás): permite que un stinger o un evento de juego entre exactamente en tiempo.
+5. **Oclusión**: el sonido está detrás de una barrera completa (otra habitación): se filtran el camino directo y la reverb. **Obstrucción**: hay un obstáculo en el camino directo, pero el sonido llega rodeándolo: se filtra solo el camino directo.
+6. `AudioMixer` y `MetasoundEngine` (además de `Core`, `CoreUObject` y `Engine`).
+
+</details>

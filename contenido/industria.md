@@ -191,6 +191,18 @@ vo_npc_merchant_greeting_01.wav
 * Sumar siempre tiempo de **implementación, revisiones y testing** (al menos un 30–50 % extra)
 * Un **asset list** bien hecho es la base de cualquier presupuesto
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: nomenclatura
+* `sfx_sword_hit_metal_03`: categoría (sfx) · objeto (sword) · acción (hit) · material (metal) · variación (03)
+* `amb_cave_drip_02` · `mus_forest_combat_loop` · `ui_menu_confirm_01` · `vo_guard_alert_04`
+
+### Ejemplo en la industria
+* En un equipo grande, la persona que diseña el sonido entrega los archivos y otra (Technical Sound Designer) los implementa en el middleware, arma la lógica y verifica en el juego; en un equipo chico, una sola persona hace todo
+
+### Contraejemplo
+* `Golpe espada FINAL v2 (bueno).wav`: con espacios, sin categoría y sin número de variación; nadie sabe cuál es el último
+
 ## Errores frecuentes
 
 * Pensar el audio de un juego como la banda sonora de una película
@@ -224,3 +236,15 @@ vo_npc_merchant_greeting_01.wav
 4. ¿Por qué los sonidos 3D se exportan en mono?
 5. Escribí el nombre de archivo para la tercera variación de un golpe de espada contra metal.
 6. ¿Qué secciones tiene un Audio Design Document?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. En un medio lineal la mezcla se hace una vez y es igual para todos; en uno interactivo se arma en tiempo real según lo que hace el jugador, así que hay que prever combinaciones, prioridades y reglas.
+2. Una canción que suena en una radio dentro del juego y que, al alejarse, continúa como música de fondo (o al revés).
+3. Implementa: arma la lógica en el middleware o el motor (eventos, parámetros, estados), conecta el audio con el juego, optimiza y depura; el Sound Designer se concentra en crear los sonidos.
+4. Porque el motor los ubica en el espacio: si vinieran en estéreo, la imagen de la grabación se mezclaría con la posición en el juego (y algunos motores no los espacializan bien).
+5. `sfx_sword_hit_metal_03`.
+6. Visión e identidad sonora, referencias, pilares, lista de assets, implementación técnica (middleware, buses, voces), música, diálogo, mezcla, presupuesto y cronograma.
+
+</details>

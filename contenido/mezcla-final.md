@@ -116,6 +116,19 @@ Adjuntos: video, captura del Profiler (voces activas)
   * Rango dinámico reducido como opción
 * Referencias: juegos como *The Last of Us Part II* (más de 60 opciones de accesibilidad, incluyendo audio) son un estándar de la industria
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: jerarquía en un combate
+* Situación: 8 enemigos, explosiones, música en intensidad máxima y una línea de diálogo de la misión
+* Prioridad: diálogo de misión > aviso de ataque enemigo > disparos del jugador > impactos > música > ambiente
+* Reglas: el diálogo baja la música 6 dB y los impactos 3 dB; límite de 6 impactos simultáneos; los ambientes lejanos se virtualizan
+
+### Ejemplo en un juego
+* Muchos juegos de acción ofrecen un control de rango dinámico ("cine en casa", "auriculares", "televisor", "modo nocturno"): es la misma mezcla con otra compresión en el master
+
+### Contraejemplo
+* Llegar a −24 LUFS bajando solo el master: si las explosiones siguen tapando el diálogo, el número está bien y la mezcla no
+
 ## Errores frecuentes
 
 * Mezclar cada sonido aislado y no el juego completo
@@ -150,3 +163,14 @@ Adjuntos: video, captura del Profiler (voces activas)
 3. ¿Qué valor de loudness usarías como referencia para un juego de mobile? ¿Y para consola?
 4. Escribí un bug report de audio con todos sus campos.
 5. Nombrá 5 opciones de accesibilidad relacionadas con el audio.
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. **Limitar** corta o descarta voces cuando se supera el máximo; **virtualizar** deja de procesar el audio de una voz poco importante pero sigue su estado (tiempo, posición), y la vuelve a sonar si recupera prioridad.
+2. Por ejemplo: Master → Music, Vehicles (Player_Engine, Player_Tyres, Opponents), Impacts, Ambience, Announcer, UI y un retorno de reverb.
+3. Mobile: alrededor de **−18 a −16 LUFS**; consola y PC: alrededor de **−24 LUFS** (± 2), con picos ≤ −1 dBTP. Son referencias, no normas obligatorias.
+4. Título, build, plataforma, severidad, pasos para reproducir, resultado esperado, resultado actual, frecuencia y adjuntos (video, captura del profiler).
+5. Volúmenes separados por categoría, subtítulos, closed captions, visualización de sonidos, salida mono y control de rango dinámico (también: narración de menús).
+
+</details>

@@ -244,6 +244,30 @@ public class SyncFMOD : MonoBehaviour
 * FMOD Studio tiene una consola de **JavaScript** (*Window > Console*) y scripts en la carpeta `Scripts/` del proyecto
 * Permiten automatizar: crear eventos desde archivos, renombrar, asignar bancos
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: parámetro local vs. global
+| Parámetro | Tipo | Por qué |
+|---|---|---|
+| `RPM` del auto | Local | Cada auto tiene sus RPM |
+| `Hora` (día/noche) | Global | Es la misma para todo el mundo |
+| `Distancia al jefe` | Local | Depende de cada instancia |
+| `Intensidad` de la música | Global | Hay una sola música |
+
+### Ejemplo de código
+```csharp
+var motor = FMODUnity.RuntimeManager.CreateInstance("event:/Vehicle/Engine");
+motor.set3DAttributes(FMODUnity.RuntimeUtils.To3DAttributes(gameObject));
+motor.start();
+// cada frame: motor.setParameterByName("RPM", rpmActual);
+// al destruir:
+motor.stop(FMOD.Studio.STOP_MODE.ALLOWFADEOUT);
+motor.release();
+```
+
+### Contraejemplo
+* Crear una instancia nueva del motor en cada frame sin liberarla: miles de instancias en memoria en un minuto
+
 ## Errores frecuentes
 
 * Instancias de eventos que nunca se liberan
@@ -276,3 +300,15 @@ public class SyncFMOD : MonoBehaviour
 4. ¿Para qué sirven las VCAs?
 5. ¿Qué macro del evento usarías para que un disparo no suene más de 6 veces a la vez?
 6. ¿Cómo se hace una transición musical cuantizada en FMOD?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. El **Scatterer Instrument**.
+2. Un parámetro **local** pertenece a cada instancia de un evento (las RPM de cada auto); uno **global** es único para todo el proyecto (la hora del día).
+3. La instancia queda en memoria aunque haya terminado: se acumulan instancias (pérdida de memoria) y pueden agotarse los recursos de voces.
+4. Para controlar el volumen de varios buses o eventos a la vez, como un fader de usuario (por ejemplo, los sliders de música y efectos del menú).
+5. **Max Instances** = 6, con el modo de *Stealing* adecuado (por ejemplo, *Oldest*).
+6. Con **transition regions** o **transition markers** cuantizados (al compás o al pulso) en la línea de tiempo, activados por un parámetro; opcionalmente con una **transition timeline** para el pasaje.
+
+</details>

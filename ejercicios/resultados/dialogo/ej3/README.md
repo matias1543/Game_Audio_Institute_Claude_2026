@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/dialogo/ej3.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. Definir las categorías y, para cada una, su lista de líneas (clip + subtítulo)
@@ -33,11 +37,11 @@ if (Time.time - ultimoUso[categoria] < cooldown) return;
 if (sonandoHistoria) return;
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 Wwise (**Dialogue Events**) y FMOD (**Programmer Instruments** y **Audio Tables**) resuelven la selección de líneas y la prioridad (con límites de instancias y prioridades de voz) sin código. Los subtítulos se pueden mostrar con un grafo de **Visual Scripting** que escuche el evento de inicio y fin.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -52,3 +56,26 @@ void AlDetectarRuido() => barks.PedirBark(CategoriaVoz.Alerta);
 **Notas:** el cooldown es por categoría; la prioridad se resuelve antes de reproducir. En un juego con muchos personajes, cada uno tendría su propio `BarkManager` y habría un coordinador global para que dos guardias no hablen a la vez.
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Probá primero la no repetición con una sola categoría
+3. Agregá el cooldown y después la prioridad
+4. Mostrá el subtítulo y ocultalo al terminar
+
+## Errores frecuentes
+
+* Repetir la última línea
+* Barks que interrumpen la historia
+* Subtítulo que queda en pantalla
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Pedido por categoría | 2 |
+| Sin repetición | 2 |
+| Cooldown | 2 |
+| Prioridad | 2 |
+| Subtítulo con nombre | 2 |

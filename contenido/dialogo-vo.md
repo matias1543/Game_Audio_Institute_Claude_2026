@@ -114,6 +114,18 @@ QA de diálogo
 * Entregar a los estudios de doblaje: planilla con contexto, referencia de audio original, duración máxima, pronunciación de nombres propios
 * El sistema de audio debe poder **cambiar de idioma** sin reiniciar (o reiniciando, según el diseño) y cargar solo el idioma activo en memoria
 
+## Ejemplos resueltos
+
+### Ejemplo resuelto: cuántos barks hacen falta
+* Un guardia dice un bark de búsqueda cada ≈ 8 s mientras busca; una búsqueda dura ≈ 40 s → 5 barks por búsqueda
+* Con 5 variaciones, cada búsqueda repite todo; con 12 y sin repetir las últimas 4, el jugador tarda varias búsquedas en notar una repetición
+
+### Ejemplo en un juego
+* En los juegos de sigilo, los barks de los guardias son a la vez narración y aviso: "Debe haber sido el viento" le dice al jugador que la alerta terminó
+
+### Contraejemplo
+* Grabar todas las versiones "radio" como archivos aparte: duplica el diálogo en memoria y no permite que un mismo guardia hable con y sin radio
+
 ## Errores frecuentes
 
 * Archivos de voz con nombres distintos al ID de la planilla
@@ -147,3 +159,14 @@ QA de diálogo
 3. Nombrá 5 columnas imprescindibles de una planilla de diálogo.
 4. ¿Qué herramienta de Wwise usarías para elegir un bark según personaje y situación? ¿Y en FMOD?
 5. ¿Qué diferencia hay entre subtítulos y closed captions?
+
+<details>
+<summary>Respuestas (abrir después de responder)</summary>
+
+1. Una línea corta y contextual que dice un personaje según lo que pasa (alerta, combate). Necesita muchas variaciones porque se repite durante todo el juego y la repetición rompe la ilusión.
+2. Porque la misma línea sirve con y sin radio (menos archivos y memoria) y el efecto se puede activar o ajustar en tiempo real.
+3. `line_id`, personaje, texto, contexto e intención (también: tipo, procesamiento, estado de grabación).
+4. En Wwise, un **Dialogue Event** (elige el archivo según argumentos como personaje y situación). En FMOD, un **Programmer Instrument** con una tabla de audio o la lógica de parámetros en el evento.
+5. Los **subtítulos** transcriben el diálogo; los **closed captions** además describen sonidos y música relevantes ([pasos que se acercan]).
+
+</details>

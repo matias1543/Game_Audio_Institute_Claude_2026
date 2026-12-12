@@ -2,7 +2,11 @@
 
 [Ver consigna](../../../consignas/wwise/ej3.md)
 
-## Guía de resolución
+> **Modo examen:** mirá esta resolución **después** de intentar el ejercicio. Es una respuesta de referencia: tu versión puede ser distinta y estar muy bien si cumple los criterios de la autocorrección.
+
+## Respuesta
+
+### Guía de resolución
 
 **Pasos**
 1. En Wwise: Switch Group `Surface`, un Switch Container con un Random Container por superficie y el evento `Play_Footstep`
@@ -30,11 +34,11 @@ superficieSwitch.SetValue(gameObject);   // AK.Wwise.Switch
 evento.Post(gameObject);                 // AK.Wwise.Event
 ```
 
-## Ruta sin código
+### Ruta sin código
 
 La lógica de variación y de superficies se arma **entera en Wwise** (Switch Container). En Unity alcanza con un **AkSwitch** y un **AkEvent** puestos en volúmenes de cada superficie, o con un grafo de Visual Scripting que llame a las acciones de la integración.
 
-## Resolución completa
+### Resolución completa
 
 <details>
 <summary>Configuración e implementación completa (abrir después de intentarlo)</summary>
@@ -44,3 +48,25 @@ Ver [`PasosWwise.cs`](PasosWwise.cs).
 **Notas:** el Switch se envía **antes** de postear el evento y solo si cambió. El raycast empieza 0,5 m arriba del pie para no empezar dentro del piso. Alternativa sin tags: usar el **Physic Material** del collider o un componente `Superficie` en cada piso.
 
 </details>
+
+## Cómo se llega
+
+1. Seguí los pasos de la guía de resolución
+2. Armá el switch y el evento en Wwise
+3. Programá la detección de superficie
+4. Probá las 3 superficies
+
+## Errores frecuentes
+
+* Setear el switch después de postear
+* Raycast que se detecta a sí mismo
+* Superficie sin tag
+
+## Autocorrección (sobre 10)
+
+| Criterio | Puntos |
+|---|---|
+| Evento desde el Animation Event | 3 |
+| Detección de superficie | 3 |
+| Switch antes de postear | 2 |
+| Video | 2 |
